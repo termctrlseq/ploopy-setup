@@ -101,7 +101,7 @@ async def handle_mouse_events(
 ) -> None:
     ploopy_mouse = "Ploopy Corporation Ploopy Nano 2 Trackball Mouse"
     move_points = [0.1, 0.3, 0.6, 1.0, 1.5]
-    scrl_points = [0.2, 0.5, 0.9, 1.4, 1.9]
+    scrl_points = [0.3, 0.6, 1.2, 2.4, 4.8]
     step = 5
 
     mouse = get_device(ploopy_mouse)
