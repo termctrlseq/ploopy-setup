@@ -100,7 +100,8 @@ async def handle_mouse_events(
     _keys: tuple[int, ...], _keyboards: list[InputDevice]
 ) -> None:
     ploopy_mouse = "Ploopy Corporation Ploopy Nano 2 Trackball Mouse"
-    points = [0.1, 0.3, 0.6, 1.0, 1.5]
+    move_points = [0.1, 0.3, 0.6, 1.0, 1.5]
+    scrl_points = [0.2, 0.5, 0.9, 1.4, 1.9]
     step = 5
 
     mouse = get_device(ploopy_mouse)
@@ -120,16 +121,10 @@ async def handle_mouse_events(
             ctrl_key = key_down(_keys, _keyboards)
             move_pointer = ctrl_key if scroll_lock else not ctrl_key
             if ev.type == e.EV_REL and ev.code == e.REL_X:
-                if move_pointer:
-                    dx += ev.value
-                else:
-                    ui.write(e.EV_REL, e.REL_HWHEEL_HI_RES, ev.value)
+                dx += ev.value
 
             elif ev.type == e.EV_REL and ev.code == e.REL_Y:
-                if move_pointer:
-                    dy += ev.value
-                else:
-                    ui.write(e.EV_REL, e.REL_WHEEL_HI_RES, ev.value)
+                dy += ev.value
 
             elif ev.type == e.EV_SYN and ev.code == e.SYN_DROPPED:
                 dx = dy = 0
@@ -141,7 +136,11 @@ async def handle_mouse_events(
 
                 if (dx or dy) and last_t:
                     dt = max((t - last_t) * 1000, 1.0)  # ms
-                    f = factor(points, step, math.hypot(dx, dy) / dt)
+                    f = factor(
+                        move_points if move_pointer else scrl_points,
+                        step,
+                        math.hypot(dx, dy) / dt,
+                    )
 
                     rx += dx * f
                     ry += dy * f
@@ -150,9 +149,17 @@ async def handle_mouse_events(
                     ry -= oy
 
                     if ox:
-                        ui.write(e.EV_REL, e.REL_X, ox)
+                        ui.write(
+                            e.EV_REL,
+                            e.REL_X if move_pointer else e.REL_HWHEEL_HI_RES,
+                            ox,
+                        )
                     if oy:
-                        ui.write(e.EV_REL, e.REL_Y, oy)
+                        ui.write(
+                            e.EV_REL,
+                            e.REL_Y if move_pointer else e.REL_WHEEL_HI_RES,
+                            oy,
+                        )
 
                 last_t = t
                 dx = dy = 0
