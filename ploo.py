@@ -138,8 +138,8 @@ async def handle_mouse_events(
                 t = ev.timestamp()
 
                 if (dx or dy) and last_t:
-                    dt = (t - last_t) * 1000  # ms
-                    if dt < 1:
+                    dt = max((t - last_t) * 1000, 50)  # ms
+                    if dt < 0.1:
                         dx = dy = 0
                         rx = ry = 0.0
                         last_t = t
