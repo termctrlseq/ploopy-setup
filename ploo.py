@@ -200,9 +200,14 @@ async def update_kb_dev() -> None:
     global update_task
 
     logger.debug("Updating keyboards")
-    await asyncio.sleep(0.2)
-    get_keyboards()
-    update_task = None
+    try:
+        await asyncio.sleep(0.2)
+        get_keyboards()
+
+    except Exception:
+        logger.exception("Update keyboard devices failed")
+    finally:
+        update_task = None
 
 
 async def main() -> None:
