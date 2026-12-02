@@ -139,13 +139,12 @@ async def handle_mouse_events(
 
                 if (dx or dy) and last_t:
                     dt = (t - last_t) * 1000  # ms
-                    if dt > 1000:
+                    if dt < 1:
                         dx = dy = 0
                         rx = ry = 0.0
                         last_t = t
                         continue
 
-                    dt = min(max(dt, 5.0), 20.0)
                     f = factor(
                         move_points if move_pointer else scrl_points,
                         step,
