@@ -221,7 +221,8 @@ async def update_kb_dev() -> None:
 
 
 async def main() -> None:
-    get_keyboards()
+    await update_kb_dev()
+
     loop = asyncio.get_running_loop()
     loop.add_signal_handler(signal.SIGUSR1, schedule_update)
 
