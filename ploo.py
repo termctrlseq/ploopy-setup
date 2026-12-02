@@ -51,25 +51,29 @@ def get_device(name: str) -> InputDevice:
 
 
 def get_keyboards() -> None:
-    for kb in keyboards:
-        kb.close()
-
-    keyboards.clear()
+    found_keyboards: list[InputDevice] = []
 
     for path in list_devices():
+        keyboard = None
         try:
             keyboard = InputDevice(path)
-
-            for key in keys:
-                if key in keyboard.capabilities().get(e.EV_KEY, []):
-                    keyboards.append(keyboard)
-                    break
-
-            else:
-                keyboard.close()
+            caps = keyboard.capabilities().get(e.EV_KEY, [])
+            if any(key in caps for key in keys):
+                found_keyboards.append(keyboard)
+                keyboard = None
 
         except (OSError, SystemError):
-            continue
+            pass
+
+        finally:
+            if keyboard is not None:
+                keyboard.close()
+
+    old = keyboards[:]
+    keyboards[:] = found_keyboards
+
+    for kb in old:
+        kb.close()
 
 
 def create_pid_file() -> None:
