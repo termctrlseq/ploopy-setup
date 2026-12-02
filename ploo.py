@@ -192,7 +192,8 @@ def schedule_update():
         logger.debug("Task is already running")
         return
 
-    update_task = asyncio.create_task(update_kb_dev())
+    if loop is not None:
+        update_task = loop.create_task(update_kb_dev())
 
 
 async def update_kb_dev() -> None:
@@ -205,6 +206,8 @@ async def update_kb_dev() -> None:
 
 
 async def main() -> None:
+    global loop
+
     get_keyboards()
     loop = asyncio.get_running_loop()
     loop.add_signal_handler(signal.SIGUSR1, schedule_update)
