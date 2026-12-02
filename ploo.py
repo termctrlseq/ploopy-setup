@@ -23,7 +23,7 @@ keys: tuple[int, ...] = (
 )
 keyboards: list[InputDevice] = []
 scroll_lock: bool = True
-update_task = None
+update_task: asyncio.Task[None] | None = None
 
 
 def factor(points: list[float], step: int, speed: float):
@@ -138,7 +138,14 @@ async def handle_mouse_events(
                 t = ev.timestamp()
 
                 if (dx or dy) and last_t:
-                    dt = min(max((t - last_t) * 1000, 5.0), 20.0)  # ms
+                    dt = (t - last_t) * 1000  # ms
+                    if dt > 1000:
+                        dx = dy = 0
+                        rx = ry = 0.0
+                        last_t = t
+                        continue
+
+                    dt = min(max(dt, 5.0), 20.0)
                     f = factor(
                         move_points if move_pointer else scrl_points,
                         step,
