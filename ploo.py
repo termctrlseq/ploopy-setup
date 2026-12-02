@@ -24,7 +24,6 @@ keys: tuple[int, ...] = (
 keyboards: list[InputDevice] = []
 scroll_lock: bool = True
 update_task = None
-loop: asyncio.AbstractEventLoop | None = None
 
 
 def factor(points: list[float], step: int, speed: float):
