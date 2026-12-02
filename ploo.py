@@ -9,7 +9,6 @@ import logging
 import math
 import os
 import signal
-from typing import Any
 
 from evdev import InputDevice, UInput, list_devices
 from evdev import ecodes as e
@@ -186,7 +185,7 @@ async def handle_button_events() -> None:
                 scroll_lock = not scroll_lock
 
 
-def schedule_update(signum: int, stack_frame: Any):  # noqa: ARG001
+def schedule_update():
     global update_task
     logger.debug("Scheduling update")
     if update_task is not None:
@@ -207,7 +206,8 @@ async def update_kb_dev() -> None:
 
 async def main() -> None:
     get_keyboards()
-    signal.signal(signal.SIGUSR1, schedule_update)
+    loop = asyncio.get_running_loop()
+    loop.add_signal_handler(signal.SIGUSR1, schedule_update)
 
     async with asyncio.TaskGroup() as tg:
         tg.create_task(handle_mouse_events(keys, keyboards))
