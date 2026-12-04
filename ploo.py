@@ -119,6 +119,7 @@ async def handle_mouse_events(
         dx = dy = 0
         rx = ry = 0.0  # sub-pixel remainders
         last_t = None
+        dropping = False
         lo_res_dx = lo_res_dy = 0
 
         async for ev in mouse.async_read_loop():
@@ -133,17 +134,25 @@ async def handle_mouse_events(
             elif ev.type == e.EV_SYN and ev.code == e.SYN_DROPPED:
                 dx = dy = 0
                 rx = ry = 0.0
-                last_t = ev.timestamp()
+                lo_res_dx = lo_res_dy = 0
+                dropping = True
 
             elif ev.type == e.EV_SYN and ev.code == e.SYN_REPORT:
                 t = ev.timestamp()
 
+                if dropping:
+                    if ev.type == e.EV_SYN and ev.code == e.SYN_REPORT:
+                        dropping = False
+                        last_t = ev.timestamp()
+                    continue
+
                 if (dx or dy) and last_t:
                     dt = (t - last_t) * 1000  # ms
-                    if dt < 0.1 or dt > 50:
+                    if dt < 0.1 or dt > 1000:
                         dx = dy = 0
                         rx = ry = 0.0
                         last_t = t
+                        lo_res_dx = lo_res_dy = 0
                         continue
 
                     f = factor(
