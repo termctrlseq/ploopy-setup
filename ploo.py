@@ -122,9 +122,10 @@ async def handle_mouse_events(
         dropping = False
         lo_res_dx = lo_res_dy = 0
 
+        ctrl_key = key_down(_keys, _keyboards)
+        move_pointer = ctrl_key if scroll_lock else not ctrl_key
+
         async for ev in mouse.async_read_loop():
-            ctrl_key = key_down(_keys, _keyboards)
-            move_pointer = ctrl_key if scroll_lock else not ctrl_key
             if ev.type == e.EV_REL and ev.code == e.REL_X:
                 dx += ev.value
 
@@ -139,6 +140,8 @@ async def handle_mouse_events(
 
             elif ev.type == e.EV_SYN and ev.code == e.SYN_REPORT:
                 t = ev.timestamp()
+                ctrl_key = key_down(_keys, _keyboards)
+                move_pointer = ctrl_key if scroll_lock else not ctrl_key
 
                 if dropping:
                     if ev.type == e.EV_SYN and ev.code == e.SYN_REPORT:
