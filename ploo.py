@@ -119,6 +119,8 @@ async def handle_mouse_events(
         dx = dy = 0
         rx = ry = 0.0  # sub-pixel remainders
         last_t = None
+        hi_res_xcnt = hi_res_ycnt = 0
+        lo_res_dx = lo_res_dy = 0
 
         async for ev in mouse.async_read_loop():
             ctrl_key = key_down(_keys, _keyboards)
@@ -158,17 +160,25 @@ async def handle_mouse_events(
                     ry -= oy
 
                     if ox:
-                        ui.write(
-                            e.EV_REL,
-                            e.REL_X if move_pointer else e.REL_HWHEEL_HI_RES,
-                            ox,
-                        )
+                        if move_pointer:
+                            ui.write(e.EV_REL, e.REL_X, ox)
+                        else:
+                            ui.write(e.EV_REL, e.REL_HWHEEL_HI_RES, ox)
+                            hi_res_xcnt += 1
+                            lo_res_dx += ox
+                            if hi_res_xcnt >= 119:
+                                ui.write(e.EV_REL, e.REL_HWHEEL, lo_res_dx)
+                                hi_res_xcnt = lo_res_dx = 0
                     if oy:
-                        ui.write(
-                            e.EV_REL,
-                            e.REL_Y if move_pointer else e.REL_WHEEL_HI_RES,
-                            oy,
-                        )
+                        if move_pointer:
+                            ui.write(e.EV_REL, e.REL_Y, oy)
+                        else:
+                            ui.write(e.EV_REL, e.REL_WHEEL_HI_RES, oy)
+                            hi_res_ycnt += 1
+                            lo_res_dy += oy
+                            if hi_res_ycnt >= 119:
+                                ui.write(e.EV_REL, e.REL_WHEEL, lo_res_dy)
+                                hi_res_ycnt = lo_res_dy = 0
 
                 last_t = t
                 dx = dy = 0
