@@ -127,6 +127,15 @@ async def handle_mouse_events(
         move_pointer = ctrl_key if scroll_lock else not ctrl_key
 
         async for ev in mouse.async_read_loop():
+            if dropping:
+                if ev.type == e.EV_SYN and ev.code == e.SYN_REPORT:
+                    dropping = False
+                    dx = dy = 0
+                    rx = ry = 0.0
+                    lo_res_dx = lo_res_dy = 0
+                    last_t = ev.timestamp()
+                continue
+
             if ev.type == e.EV_REL and ev.code == e.REL_X:
                 dx += ev.value
 
@@ -134,26 +143,19 @@ async def handle_mouse_events(
                 dy += ev.value
 
             elif ev.type == e.EV_SYN and ev.code == e.SYN_DROPPED:
-                dx = dy = 0
-                rx = ry = 0.0
-                lo_res_dx = lo_res_dy = 0
                 dropping = True
+                logger.debug("Dropped at event: %s", ev)
 
             elif ev.type == e.EV_SYN and ev.code == e.SYN_REPORT:
                 t = ev.timestamp()
-                age_ms = (time.monotonic() - ev.timestamp()) * 1000
+                now = time.time()
+                age_ms = (now - t) * 1000
                 if age_ms > 100:
                     logger.warning(
-                        "Stale event spotted: age=%s; event=%s", age_ms, ev
+                        "Stale event spotted: age_ms=%s; ev=%s", age_ms, ev
                     )
                 ctrl_key = key_down(_keys, _keyboards)
                 move_pointer = ctrl_key if scroll_lock else not ctrl_key
-
-                if dropping:
-                    if ev.type == e.EV_SYN and ev.code == e.SYN_REPORT:
-                        dropping = False
-                        last_t = ev.timestamp()
-                    continue
 
                 if (dx or dy) and last_t:
                     dt = (t - last_t) * 1000  # ms
