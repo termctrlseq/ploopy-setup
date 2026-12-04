@@ -9,6 +9,7 @@ import logging
 import math
 import os
 import signal
+import time
 
 from evdev import InputDevice, UInput, list_devices
 from evdev import ecodes as e
@@ -140,6 +141,11 @@ async def handle_mouse_events(
 
             elif ev.type == e.EV_SYN and ev.code == e.SYN_REPORT:
                 t = ev.timestamp()
+                age_ms = (time.monotonic() - ev.timestamp()) * 1000
+                if age_ms > 100:
+                    logger.warning(
+                        "Stale event spotted: age=%s; event=%s", age_ms, ev
+                    )
                 ctrl_key = key_down(_keys, _keyboards)
                 move_pointer = ctrl_key if scroll_lock else not ctrl_key
 
