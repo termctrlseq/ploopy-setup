@@ -119,7 +119,6 @@ async def handle_mouse_events(
         dx = dy = 0
         rx = ry = 0.0  # sub-pixel remainders
         last_t = None
-        hi_res_xcnt = hi_res_ycnt = 0
         lo_res_dx = lo_res_dy = 0
 
         async for ev in mouse.async_read_loop():
@@ -164,21 +163,23 @@ async def handle_mouse_events(
                             ui.write(e.EV_REL, e.REL_X, ox)
                         else:
                             ui.write(e.EV_REL, e.REL_HWHEEL_HI_RES, ox)
-                            hi_res_xcnt += 1
                             lo_res_dx += ox
-                            if hi_res_xcnt >= 119:
-                                ui.write(e.EV_REL, e.REL_HWHEEL, lo_res_dx)
-                                hi_res_xcnt = lo_res_dx = 0
+                            legacy_steps = math.trunc(lo_res_dx / 120)
+
+                            if legacy_steps:
+                                ui.write(e.EV_REL, e.REL_HWHEEL, legacy_steps)
+                                lo_res_dx -= legacy_steps * 120
                     if oy:
                         if move_pointer:
                             ui.write(e.EV_REL, e.REL_Y, oy)
                         else:
                             ui.write(e.EV_REL, e.REL_WHEEL_HI_RES, oy)
-                            hi_res_ycnt += 1
                             lo_res_dy += oy
-                            if hi_res_ycnt >= 119:
-                                ui.write(e.EV_REL, e.REL_WHEEL, lo_res_dy)
-                                hi_res_ycnt = lo_res_dy = 0
+                            legacy_steps = math.trunc(lo_res_dy / 120)
+
+                            if legacy_steps:
+                                ui.write(e.EV_REL, e.REL_WHEEL, legacy_steps)
+                                lo_res_dy -= legacy_steps * 120
 
                 last_t = t
                 dx = dy = 0
