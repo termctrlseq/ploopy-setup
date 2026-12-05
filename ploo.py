@@ -121,7 +121,6 @@ async def handle_mouse_events(
         rx = ry = 0.0  # sub-pixel remainders
         last_t = None
         dropping = False
-        lo_res_dx = lo_res_dy = 0
 
         ctrl_key = key_down(_keys, _keyboards)
         move_pointer = ctrl_key if scroll_lock else not ctrl_key
@@ -132,7 +131,6 @@ async def handle_mouse_events(
                     dropping = False
                     dx = dy = 0
                     rx = ry = 0.0
-                    lo_res_dx = lo_res_dy = 0
                     last_t = ev.timestamp()
                 continue
 
@@ -163,7 +161,6 @@ async def handle_mouse_events(
                         dx = dy = 0
                         rx = ry = 0.0
                         last_t = t
-                        lo_res_dx = lo_res_dy = 0
                         continue
 
                     f = factor(
@@ -183,23 +180,12 @@ async def handle_mouse_events(
                             ui.write(e.EV_REL, e.REL_X, ox)
                         else:
                             ui.write(e.EV_REL, e.REL_HWHEEL_HI_RES, ox)
-                            lo_res_dx += ox
-                            legacy_steps = math.trunc(lo_res_dx / 120)
 
-                            if legacy_steps:
-                                ui.write(e.EV_REL, e.REL_HWHEEL, legacy_steps)
-                                lo_res_dx -= legacy_steps * 120
                     if oy:
                         if move_pointer:
                             ui.write(e.EV_REL, e.REL_Y, oy)
                         else:
                             ui.write(e.EV_REL, e.REL_WHEEL_HI_RES, oy)
-                            lo_res_dy += oy
-                            legacy_steps = math.trunc(lo_res_dy / 120)
-
-                            if legacy_steps:
-                                ui.write(e.EV_REL, e.REL_WHEEL, legacy_steps)
-                                lo_res_dy -= legacy_steps * 120
 
                 last_t = t
                 dx = dy = 0
