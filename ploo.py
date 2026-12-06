@@ -148,7 +148,7 @@ async def handle_mouse_events(
 
             elif ev.type == e.EV_SYN and ev.code == e.SYN_DROPPED:
                 dropping = True
-                logger.debug("Dropped at event: %s", ev)
+                log_deque.append(f"Dropped at ({now=} {now-t=}): {ev}")
 
             elif ev.type == e.EV_SYN and ev.code == e.SYN_REPORT:
                 age_ms = (now - t) * 1000
