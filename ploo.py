@@ -129,8 +129,9 @@ async def handle_mouse_events(
         move_pointer = ctrl_key if scroll_lock else not ctrl_key
 
         async for ev in mouse.async_read_loop():
-            if log_task is None:
-                log_deque.append(f"Input:  {ev!r}")
+            now = time.time()
+            t = ev.timestamp()
+            log_deque.append(f"Input ({now=} {now-t=}):  {ev!r}")
             if dropping:
                 if ev.type == e.EV_SYN and ev.code == e.SYN_REPORT:
                     dropping = False
@@ -150,8 +151,6 @@ async def handle_mouse_events(
                 logger.debug("Dropped at event: %s", ev)
 
             elif ev.type == e.EV_SYN and ev.code == e.SYN_REPORT:
-                t = ev.timestamp()
-                now = time.time()
                 age_ms = (now - t) * 1000
                 if age_ms > 100:
                     logger.warning(
@@ -187,16 +186,21 @@ async def handle_mouse_events(
                         else:
                             out_ev = (e.EV_REL, e.REL_HWHEEL_HI_RES, ox)
 
+                        ui.write(*out_ev)
+                        log_deque.append(
+                            f"Output ({now=} {now-t=}): {out_ev!r}"
+                        )
+
                     if oy:
                         if move_pointer:
                             out_ev = (e.EV_REL, e.REL_Y, oy)
                         else:
                             out_ev = (e.EV_REL, e.REL_WHEEL_HI_RES, oy)
 
-                    if out_ev is not None:
                         ui.write(*out_ev)
-                        if log_task is None:
-                            log_deque.append(f"Output: {out_ev!r}")
+                        log_deque.append(
+                            f"Output ({now=} {now-t=}): {out_ev!r}"
+                        )
 
                 last_t = t
                 dx = dy = 0
@@ -265,7 +269,7 @@ def dump_log():
     logger.debug(f"Dumping log to: {fname}")
     try:
         with open(fname, "a") as f:
-            f.writelines(s + "\n" for s in log_deque)
+            f.writelines(s + "\n" for s in list(log_deque))
 
         log_deque.clear()
     except Exception:
