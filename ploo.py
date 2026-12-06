@@ -10,6 +10,7 @@ import math
 import os
 import signal
 import time
+from collections import deque
 
 from evdev import InputDevice, UInput, list_devices
 from evdev import ecodes as e
@@ -25,6 +26,8 @@ keys: tuple[int, ...] = (
 keyboards: list[InputDevice] = []
 scroll_lock: bool = True
 update_task: asyncio.Task[None] | None = None
+log_deque: deque[str] = deque(maxlen=1000)
+log_task = None
 
 
 def factor(points: list[float], step: int, speed: float):
@@ -126,6 +129,8 @@ async def handle_mouse_events(
         move_pointer = ctrl_key if scroll_lock else not ctrl_key
 
         async for ev in mouse.async_read_loop():
+            if log_task is None:
+                log_deque.append(f"Input:  {ev!r}")
             if dropping:
                 if ev.type == e.EV_SYN and ev.code == e.SYN_REPORT:
                     dropping = False
@@ -175,17 +180,23 @@ async def handle_mouse_events(
                     rx -= ox
                     ry -= oy
 
+                    out_ev = None
                     if ox:
                         if move_pointer:
-                            ui.write(e.EV_REL, e.REL_X, ox)
+                            out_ev = (e.EV_REL, e.REL_X, ox)
                         else:
-                            ui.write(e.EV_REL, e.REL_HWHEEL_HI_RES, ox)
+                            out_ev = (e.EV_REL, e.REL_HWHEEL_HI_RES, ox)
 
                     if oy:
                         if move_pointer:
-                            ui.write(e.EV_REL, e.REL_Y, oy)
+                            out_ev = (e.EV_REL, e.REL_Y, oy)
                         else:
-                            ui.write(e.EV_REL, e.REL_WHEEL_HI_RES, oy)
+                            out_ev = (e.EV_REL, e.REL_WHEEL_HI_RES, oy)
+
+                    if out_ev is not None:
+                        ui.write(*out_ev)
+                        if log_task is None:
+                            log_deque.append(f"Output: {out_ev!r}")
 
                 last_t = t
                 dx = dy = 0
@@ -236,11 +247,39 @@ async def update_kb_dev() -> None:
         update_task = None
 
 
+def schedule_dumping():
+    global log_task
+
+    logger.debug("Scheduling log dumping")
+    if log_task is not None:
+        logger.debug("Already dumping")
+        return
+
+    log_task = asyncio.create_task(asyncio.to_thread(dump_log))
+
+
+def dump_log():
+    global log_task
+
+    fname = "ploopy_scroll.log"
+    logger.debug(f"Dumping log to: {fname}")
+    try:
+        with open(fname, "a") as f:
+            f.writelines(s + "\n" for s in log_deque)
+
+        log_deque.clear()
+    except Exception:
+        logger.exception("Dumping to log failed")
+    finally:
+        log_task = None
+
+
 async def main() -> None:
     await update_kb_dev()
 
     loop = asyncio.get_running_loop()
     loop.add_signal_handler(signal.SIGUSR1, schedule_update)
+    loop.add_signal_handler(signal.SIGUSR2, schedule_dumping)
 
     async with asyncio.TaskGroup() as tg:
         tg.create_task(handle_mouse_events(keys, keyboards))
