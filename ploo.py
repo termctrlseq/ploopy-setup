@@ -131,7 +131,8 @@ async def handle_mouse_events(
         async for ev in mouse.async_read_loop():
             now = time.time()
             t = ev.timestamp()
-            log_deque.append(f"Input ({now=} {now-t=}):  {ev!r}")
+            age_ms = (now - t) * 1000
+            log_deque.append(f"Input  ({age_ms=:.3f}): {ev!r}")
             if dropping:
                 if ev.type == e.EV_SYN and ev.code == e.SYN_REPORT:
                     dropping = False
@@ -148,10 +149,9 @@ async def handle_mouse_events(
 
             elif ev.type == e.EV_SYN and ev.code == e.SYN_DROPPED:
                 dropping = True
-                log_deque.append(f"Dropped at ({now=} {now-t=}): {ev}")
+                log_deque.append(f"Dropped at ({age_ms=:.3f}): {ev}")
 
             elif ev.type == e.EV_SYN and ev.code == e.SYN_REPORT:
-                age_ms = (now - t) * 1000
                 if age_ms > 100:
                     logger.warning(
                         "Stale event spotted: age_ms=%s; ev=%s", age_ms, ev
@@ -188,7 +188,7 @@ async def handle_mouse_events(
 
                         ui.write(*out_ev)
                         log_deque.append(
-                            f"Output ({now=} {now-t=}): {out_ev!r}"
+                            f"Output ({age_ms=:.3f}): {out_ev!r}"
                         )
 
                     if oy:
@@ -199,7 +199,7 @@ async def handle_mouse_events(
 
                         ui.write(*out_ev)
                         log_deque.append(
-                            f"Output ({now=} {now-t=}): {out_ev!r}"
+                            f"Output ({age_ms=:.3f}): {out_ev!r}"
                         )
 
                 last_t = t
@@ -259,23 +259,29 @@ def schedule_dumping():
         logger.debug("Already dumping")
         return
 
-    log_task = asyncio.create_task(asyncio.to_thread(dump_log))
+    snapshot = list(log_deque)
+    log_deque.clear()
+
+    log_task = asyncio.create_task(write_log(snapshot))
 
 
-def dump_log():
+async def write_log(snapshot):
     global log_task
 
-    fname = "ploopy_scroll.log"
-    logger.debug(f"Dumping log to: {fname}")
     try:
-        with open(fname, "a") as f:
-            f.writelines(s + "\n" for s in list(log_deque))
-
-        log_deque.clear()
+        await asyncio.to_thread(dump_log, snapshot)
     except Exception:
         logger.exception("Dumping to log failed")
     finally:
         log_task = None
+
+
+def dump_log(snapshot):
+    fname = "ploopy_scroll.log"
+    logger.debug(f"Dumping log to: {fname}")
+
+    with open(fname, "a") as f:
+        f.writelines(s + "\n" for s in snapshot)
 
 
 async def main() -> None:
