@@ -26,7 +26,7 @@ keys: tuple[int, ...] = (
 keyboards: list[InputDevice] = []
 scroll_lock: bool = True
 update_task: asyncio.Task[None] | None = None
-log_deque: deque[str] = deque(maxlen=1000)
+log_deque: deque[str] = deque(maxlen=20000)
 log_task = None
 
 
