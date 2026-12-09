@@ -11,6 +11,7 @@ import os
 import signal
 import time
 from collections import deque
+from datetime import datetime
 
 from evdev import InputDevice, UInput, list_devices
 from evdev import ecodes as e
@@ -130,9 +131,11 @@ async def handle_mouse_events(
 
         async for ev in mouse.async_read_loop():
             now = time.time()
+            now_str = datetime.fromtimestamp(now).strftime("%H:%M:%S.%f")
+            tmono = time.monotonic_ns()
             t = ev.timestamp()
             age_ms = (now - t) * 1000
-            log_deque.append(f"Input  ({age_ms=:.3f}): {ev!r}")
+            log_deque.append(f"{now_str} In  ({age_ms=:.3f}): {ev!r}")
             if dropping:
                 if ev.type == e.EV_SYN and ev.code == e.SYN_REPORT:
                     dropping = False
@@ -149,7 +152,9 @@ async def handle_mouse_events(
 
             elif ev.type == e.EV_SYN and ev.code == e.SYN_DROPPED:
                 dropping = True
-                log_deque.append(f"Dropped at ({age_ms=:.3f}): {ev}")
+                log_deque.append(
+                    f"{now_str} Dropped at ({age_ms=:.3f}): {ev}"
+                )
 
             elif ev.type == e.EV_SYN and ev.code == e.SYN_REPORT:
                 if age_ms > 100:
@@ -180,6 +185,7 @@ async def handle_mouse_events(
                     ry -= oy
 
                     out_ev = None
+                    t_proc = time.monotonic_ns() - tmono
                     if ox:
                         if move_pointer:
                             out_ev = (e.EV_REL, e.REL_X, ox)
@@ -188,7 +194,8 @@ async def handle_mouse_events(
 
                         ui.write(*out_ev)
                         log_deque.append(
-                            f"Output ({age_ms=:.3f}): {out_ev!r}"
+                            f"{now_str} Out ({age_ms=:.3f} {t_proc=}):"
+                            f" {out_ev!r}"
                         )
 
                     if oy:
@@ -199,7 +206,8 @@ async def handle_mouse_events(
 
                         ui.write(*out_ev)
                         log_deque.append(
-                            f"Output ({age_ms=:.3f}): {out_ev!r}"
+                            f"{now_str} Out ({age_ms=:.3f} {t_proc=}):"
+                            f" {out_ev!r}"
                         )
 
                 last_t = t
