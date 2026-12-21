@@ -1,0 +1,1889 @@
+[c]SIGINT ploopy/$ xinput list
+⎡ Virtual core pointer                    	id=2	[master pointer  (3)]
+⎜   ↳ Virtual core XTEST pointer              	id=4	[slave  pointer  (2)]
+⎜   ↳ Wacom Bamboo 16FG 4x5 Pen stylus        	id=10	[slave  pointer  (2)]
+⎜   ↳ Wacom Bamboo 16FG 4x5 Finger touch      	id=11	[slave  pointer  (2)]
+⎜   ↳ Wacom Bamboo 16FG 4x5 Pad pad           	id=12	[slave  pointer  (2)]
+⎜   ↳ Logitech M325                           	id=18	[slave  pointer  (2)]
+⎜   ↳ ydotoold virtual device                 	id=29	[slave  pointer  (2)]
+⎜   ↳ Wacom Bamboo 16FG 4x5 Pen eraser        	id=30	[slave  pointer  (2)]
+⎜   ↳ Ploopy Corporation Ploopy Nano 2 Trackball Mouse	id=16	[slave  pointer  (2)]
+⎜   ↳ Ploopy Corporation Ploopy Nano 2 Trackball Consumer Control	id=20	[slave  pointer  (2)]
+⎜   ↳ JosefAdamcik Sofle Mouse                	id=6	[slave  pointer  (2)]
+⎜   ↳ JosefAdamcik Sofle Consumer Control     	id=13	[slave  pointer  (2)]
+⎜   ↳ ploopy-accel                            	id=15	[slave  pointer  (2)]
+⎣ Virtual core keyboard                   	id=3	[master keyboard (2)]
+    ↳ Virtual core XTEST keyboard             	id=5	[slave  keyboard (3)]
+    ↳ Video Bus                               	id=24	[slave  keyboard (3)]
+    ↳ Power Button                            	id=25	[slave  keyboard (3)]
+    ↳ Power Button                            	id=26	[slave  keyboard (3)]
+    ↳ Eee PC WMI hotkeys                      	id=27	[slave  keyboard (3)]
+    ↳ Logitech M325                           	id=32	[slave  keyboard (3)]
+    ↳ ydotoold virtual device                 	id=34	[slave  keyboard (3)]
+    ↳ Ploopy Corporation Ploopy Nano 2 Trackball System Control	id=17	[slave  keyboard (3)]
+    ↳ Ploopy Corporation Ploopy Nano 2 Trackball Keyboard	id=19	[slave  keyboard (3)]
+    ↳ Ploopy Corporation Ploopy Nano 2 Trackball Consumer Control	id=21	[slave  keyboard (3)]
+    ↳ Ploopy Corporation Ploopy Nano 2 Trackball	id=22	[slave  keyboard (3)]
+    ↳ JosefAdamcik Sofle                      	id=7	[slave  keyboard (3)]
+    ↳ JosefAdamcik Sofle System Control       	id=8	[slave  keyboard (3)]
+    ↳ JosefAdamcik Sofle Keyboard             	id=9	[slave  keyboard (3)]
+    ↳ JosefAdamcik Sofle Consumer Control     	id=14	[slave  keyboard (3)]
+[i] ploopy/$ xinput test 15 # ploopy-accel
+motion a[3]=-8760
+button press   5
+button release 5
+motion a[3]=-8640
+button press   5
+button release 5
+motion a[3]=-8520
+button press   5
+button release 5
+motion a[3]=-8400
+button press   5
+button release 5
+motion a[3]=-8280
+button press   5
+button release 5
+motion a[2]=2280
+button press   7
+button release 7
+^C
+[c]SIGINT ploopy/$ systemctl --user stop ploopy.service
+[i] ploopy/$ xinput test 16 # ploopy no accel
+motion a[3]=9000
+button press   5
+button release 5
+motion a[3]=9120
+button press   5
+button release 5
+motion a[3]=9240
+button press   5
+button release 5
+motion a[3]=9360
+button press   5
+button release 5
+motion a[3]=9480
+button press   5
+button release 5
+motion a[3]=9600
+button press   5
+button release 5
+^C
+[i]SIGINT ploopy/$ xinput test 18 # logitech
+motion a[3]=128250
+motion a[3]=128280
+button press   5
+button release 5
+motion a[3]=128310
+motion a[3]=128340
+motion a[3]=128370
+motion a[3]=128400
+button press   5
+button release 5
+motion a[3]=128430
+motion a[3]=128460
+motion a[3]=128490
+motion a[3]=128520
+button press   5
+button release 5
+motion a[3]=128550
+motion a[3]=128580
+^C
+[i]SIGINT ploopy/$ xinput test 11 # wacom
+motion a[2]=0 a[3]=0 a[4]=0
+button press   5
+button release 5
+button press   5
+button release 5
+button press   5
+button release 5
+button press   5
+button release 5
+^C
+
+
+[c] ploopy/$ systemctl --user start ploopy.service
+[c] ploopy/$ xinput test-xi2 --root 15 # ploopy-accel
+ploopy-accel                            	id=15	[slave  pointer  (2)]
+	Reporting 7 classes:
+		Class originated from: 15. Type: XIButtonClass
+		Buttons supported: 12
+		Button labels: "Button Left" "Button Middle" "Button Right" "Button Wheel Up" "Button Wheel Down" "Button Horiz Wheel Left" "Button Horiz Wheel Right" "Button Side" "Button Extra" "Button Forward" "Button Back" None
+		Button state:
+		Class originated from: 15. Type: XIValuatorClass
+		Detail for Valuator 0:
+		  Label: Rel X
+		  Range: -1.000000 - -1.000000
+		  Resolution: 0 units/m
+		  Mode: relative
+		Class originated from: 15. Type: XIValuatorClass
+		Detail for Valuator 1:
+		  Label: Rel Y
+		  Range: -1.000000 - -1.000000
+		  Resolution: 0 units/m
+		  Mode: relative
+		Class originated from: 15. Type: XIValuatorClass
+		Detail for Valuator 2:
+		  Label: Rel Horiz Scroll
+		  Range: -1.000000 - -1.000000
+		  Resolution: 0 units/m
+		  Mode: relative
+		Class originated from: 15. Type: XIValuatorClass
+		Detail for Valuator 3:
+		  Label: Rel Vert Scroll
+		  Range: -1.000000 - -1.000000
+		  Resolution: 0 units/m
+		  Mode: relative
+		Class originated from: 15. Type: XIScrollClass
+		Scroll info for Valuator 2
+		  type: 2 (horizontal)
+		  increment: 120.000000
+		  flags: 0x0
+		Class originated from: 15. Type: XIScrollClass
+		Scroll info for Valuator 3
+		  type: 1 (vertical)
+		  increment: 120.000000
+		  flags: 0x0
+
+EVENT type 17 (RawMotion)
+    device: 15 (15)
+    time:   218924042
+    detail: 0
+    flags:
+    valuators:
+          3: 120.00 (120.00)
+
+EVENT type 15 (RawButtonPress)
+    device: 15 (15)
+    time:   218924042
+    detail: 5
+    flags: emulated
+    valuators:
+
+EVENT type 16 (RawButtonRelease)
+    device: 15 (15)
+    time:   218924042
+    detail: 5
+    flags: emulated
+    valuators:
+
+EVENT type 17 (RawMotion)
+    device: 15 (15)
+    time:   218924100
+    detail: 0
+    flags:
+    valuators:
+          3: 120.00 (120.00)
+
+EVENT type 15 (RawButtonPress)
+    device: 15 (15)
+    time:   218924100
+    detail: 5
+    flags: emulated
+    valuators:
+
+EVENT type 16 (RawButtonRelease)
+    device: 15 (15)
+    time:   218924100
+    detail: 5
+    flags: emulated
+    valuators:
+
+^C
+[c]SIGINT ploopy/$ systemctl --user stop ploopy.service
+[c] ploopy/$ xinput test-xi2 --root 16 # ploopy no accel
+Ploopy Corporation Ploopy Nano 2 Trackball Mouse	id=16	[slave  pointer  (2)]
+	Reporting 7 classes:
+		Class originated from: 16. Type: XIButtonClass
+		Buttons supported: 12
+		Button labels: "Button Left" "Button Middle" "Button Right" "Button Wheel Up" "Button Wheel Down" "Button Horiz Wheel Left" "Button Horiz Wheel Right" "Button Side" "Button Extra" "Button Forward" "Button Back" None
+		Button state:
+		Class originated from: 16. Type: XIValuatorClass
+		Detail for Valuator 0:
+		  Label: Rel X
+		  Range: -1.000000 - -1.000000
+		  Resolution: 0 units/m
+		  Mode: relative
+		Class originated from: 16. Type: XIValuatorClass
+		Detail for Valuator 1:
+		  Label: Rel Y
+		  Range: -1.000000 - -1.000000
+		  Resolution: 0 units/m
+		  Mode: relative
+		Class originated from: 16. Type: XIValuatorClass
+		Detail for Valuator 2:
+		  Label: Rel Horiz Scroll
+		  Range: -1.000000 - -1.000000
+		  Resolution: 0 units/m
+		  Mode: relative
+		Class originated from: 16. Type: XIValuatorClass
+		Detail for Valuator 3:
+		  Label: Rel Vert Scroll
+		  Range: -1.000000 - -1.000000
+		  Resolution: 0 units/m
+		  Mode: relative
+		Class originated from: 16. Type: XIScrollClass
+		Scroll info for Valuator 2
+		  type: 2 (horizontal)
+		  increment: 120.000000
+		  flags: 0x0
+		Class originated from: 16. Type: XIScrollClass
+		Scroll info for Valuator 3
+		  type: 1 (vertical)
+		  increment: 120.000000
+		  flags: 0x0
+
+EVENT type 17 (RawMotion)
+    device: 16 (16)
+    time:   218966534
+    detail: 0
+    flags:
+    valuators:
+          2: 120.00 (120.00)
+
+EVENT type 15 (RawButtonPress)
+    device: 16 (16)
+    time:   218966534
+    detail: 7
+    flags: emulated
+    valuators:
+
+EVENT type 16 (RawButtonRelease)
+    device: 16 (16)
+    time:   218966534
+    detail: 7
+    flags: emulated
+    valuators:
+
+EVENT type 17 (RawMotion)
+    device: 16 (16)
+    time:   218966558
+    detail: 0
+    flags:
+    valuators:
+          3: 120.00 (120.00)
+
+EVENT type 15 (RawButtonPress)
+    device: 16 (16)
+    time:   218966558
+    detail: 5
+    flags: emulated
+    valuators:
+
+EVENT type 16 (RawButtonRelease)
+    device: 16 (16)
+    time:   218966558
+    detail: 5
+    flags: emulated
+    valuators:
+
+EVENT type 17 (RawMotion)
+    device: 16 (16)
+    time:   218966626
+    detail: 0
+    flags:
+    valuators:
+          3: 120.00 (120.00)
+
+EVENT type 15 (RawButtonPress)
+    device: 16 (16)
+    time:   218966626
+    detail: 5
+    flags: emulated
+    valuators:
+
+EVENT type 16 (RawButtonRelease)
+    device: 16 (16)
+    time:   218966626
+    detail: 5
+    flags: emulated
+    valuators:
+
+EVENT type 17 (RawMotion)
+    device: 16 (16)
+    time:   218966659
+    detail: 0
+    flags:
+    valuators:
+          3: 120.00 (120.00)
+
+EVENT type 15 (RawButtonPress)
+    device: 16 (16)
+    time:   218966659
+    detail: 5
+    flags: emulated
+    valuators:
+
+EVENT type 16 (RawButtonRelease)
+    device: 16 (16)
+    time:   218966659
+    detail: 5
+    flags: emulated
+    valuators:
+
+EVENT type 17 (RawMotion)
+    device: 16 (16)
+    time:   218966720
+    detail: 0
+    flags:
+    valuators:
+          2: 120.00 (120.00)
+
+EVENT type 15 (RawButtonPress)
+    device: 16 (16)
+    time:   218966720
+    detail: 7
+    flags: emulated
+    valuators:
+
+EVENT type 16 (RawButtonRelease)
+    device: 16 (16)
+    time:   218966720
+    detail: 7
+    flags: emulated
+    valuators:
+
+^C
+[c]SIGINT ploopy/$ xinput test-xi2 --root 18
+Logitech M325                           	id=18	[slave  pointer  (2)]
+	Reporting 7 classes:
+		Class originated from: 18. Type: XIButtonClass
+		Buttons supported: 20
+		Button labels: "Button Left" "Button Middle" "Button Right" "Button Wheel Up" "Button Wheel Down" "Button Horiz Wheel Left" "Button Horiz Wheel Right" "Button Side" "Button Extra" "Button Forward" "Button Back" None None None None None None None None None
+		Button state:
+		Class originated from: 18. Type: XIValuatorClass
+		Detail for Valuator 0:
+		  Label: Rel X
+		  Range: -1.000000 - -1.000000
+		  Resolution: 0 units/m
+		  Mode: relative
+		Class originated from: 18. Type: XIValuatorClass
+		Detail for Valuator 1:
+		  Label: Rel Y
+		  Range: -1.000000 - -1.000000
+		  Resolution: 0 units/m
+		  Mode: relative
+		Class originated from: 18. Type: XIValuatorClass
+		Detail for Valuator 2:
+		  Label: Rel Horiz Scroll
+		  Range: -1.000000 - -1.000000
+		  Resolution: 0 units/m
+		  Mode: relative
+		Class originated from: 18. Type: XIValuatorClass
+		Detail for Valuator 3:
+		  Label: Rel Vert Scroll
+		  Range: -1.000000 - -1.000000
+		  Resolution: 0 units/m
+		  Mode: relative
+		Class originated from: 18. Type: XIScrollClass
+		Scroll info for Valuator 2
+		  type: 2 (horizontal)
+		  increment: 120.000000
+		  flags: 0x0
+		Class originated from: 18. Type: XIScrollClass
+		Scroll info for Valuator 3
+		  type: 1 (vertical)
+		  increment: 120.000000
+		  flags: 0x0
+
+EVENT type 17 (RawMotion)
+    device: 18 (18)
+    time:   218998907
+    detail: 0
+    flags:
+    valuators:
+          3: 30.00 (30.00)
+
+EVENT type 17 (RawMotion)
+    device: 18 (18)
+    time:   218998913
+    detail: 0
+    flags:
+    valuators:
+          3: 30.00 (30.00)
+
+EVENT type 17 (RawMotion)
+    device: 18 (18)
+    time:   218998945
+    detail: 0
+    flags:
+    valuators:
+          3: 30.00 (30.00)
+
+EVENT type 17 (RawMotion)
+    device: 18 (18)
+    time:   218998961
+    detail: 0
+    flags:
+    valuators:
+          3: 30.00 (30.00)
+
+EVENT type 17 (RawMotion)
+    device: 18 (18)
+    time:   218998977
+    detail: 0
+    flags:
+    valuators:
+          3: 30.00 (30.00)
+
+EVENT type 15 (RawButtonPress)
+    device: 18 (18)
+    time:   218998977
+    detail: 5
+    flags: emulated
+    valuators:
+
+EVENT type 16 (RawButtonRelease)
+    device: 18 (18)
+    time:   218998977
+    detail: 5
+    flags: emulated
+    valuators:
+
+EVENT type 17 (RawMotion)
+    device: 18 (18)
+    time:   218998985
+    detail: 0
+    flags:
+    valuators:
+          3: 30.00 (30.00)
+
+EVENT type 17 (RawMotion)
+    device: 18 (18)
+    time:   218998999
+    detail: 0
+    flags:
+    valuators:
+          3: 30.00 (30.00)
+
+EVENT type 17 (RawMotion)
+    device: 18 (18)
+    time:   218999015
+    detail: 0
+    flags:
+    valuators:
+          3: 30.00 (30.00)
+
+EVENT type 17 (RawMotion)
+    device: 18 (18)
+    time:   218999023
+    detail: 0
+    flags:
+    valuators:
+          3: 30.00 (30.00)
+
+EVENT type 15 (RawButtonPress)
+    device: 18 (18)
+    time:   218999023
+    detail: 5
+    flags: emulated
+    valuators:
+
+EVENT type 16 (RawButtonRelease)
+    device: 18 (18)
+    time:   218999023
+    detail: 5
+    flags: emulated
+    valuators:
+
+EVENT type 17 (RawMotion)
+    device: 18 (18)
+    time:   218999039
+    detail: 0
+    flags:
+    valuators:
+          3: 30.00 (30.00)
+
+EVENT type 17 (RawMotion)
+    device: 18 (18)
+    time:   218999055
+    detail: 0
+    flags:
+    valuators:
+          3: 30.00 (30.00)
+
+EVENT type 17 (RawMotion)
+    device: 18 (18)
+    time:   218999071
+    detail: 0
+    flags:
+    valuators:
+          3: 30.00 (30.00)
+
+EVENT type 17 (RawMotion)
+    device: 18 (18)
+    time:   218999085
+    detail: 0
+    flags:
+    valuators:
+          3: 30.00 (30.00)
+
+EVENT type 15 (RawButtonPress)
+    device: 18 (18)
+    time:   218999085
+    detail: 5
+    flags: emulated
+    valuators:
+
+EVENT type 16 (RawButtonRelease)
+    device: 18 (18)
+    time:   218999085
+    detail: 5
+    flags: emulated
+    valuators:
+
+^C
+[c]SIGINT ploopy/$ xinput test-xi2 --root 11 # ploopy-accel
+Wacom Bamboo 16FG 4x5 Finger touch      	id=11	[slave  pointer  (2)]
+	Reporting 9 classes:
+		Class originated from: 11. Type: XIButtonClass
+		Buttons supported: 8
+		Button labels: None None None None None None None None
+		Button state:
+		Class originated from: 11. Type: XIKeyClass
+		Keycodes supported: 248
+		Class originated from: 11. Type: XIValuatorClass
+		Detail for Valuator 0:
+		  Label: Abs X
+		  Range: 0.000000 - 4096.000000
+		  Resolution: 28000 units/m
+		  Mode: absolute
+		  Current value: 0.000000
+		Class originated from: 11. Type: XIValuatorClass
+		Detail for Valuator 1:
+		  Label: Abs Y
+		  Range: 0.000000 - 4096.000000
+		  Resolution: 45000 units/m
+		  Mode: absolute
+		  Current value: 0.000000
+		Class originated from: 11. Type: XIValuatorClass
+		Detail for Valuator 2:
+		  Label: Abs Pressure
+		  Range: 0.000000 - 65536.000000
+		  Resolution: 1 units/m
+		  Mode: absolute
+		  Current value: 0.000000
+		Class originated from: 11. Type: XIValuatorClass
+		Detail for Valuator 3:
+		  Label: None
+		  Range: -1.000000 - -1.000000
+		  Resolution: 0 units/m
+		  Mode: relative
+		Class originated from: 11. Type: XIValuatorClass
+		Detail for Valuator 4:
+		  Label: None
+		  Range: -1.000000 - -1.000000
+		  Resolution: 0 units/m
+		  Mode: relative
+		Class originated from: 11. Type: XIValuatorClass
+		Detail for Valuator 5:
+		  Label: None
+		  Range: -1.000000 - -1.000000
+		  Resolution: 0 units/m
+		  Mode: relative
+		Class originated from: 11. Type: XITouchClass
+		Touch mode: dependent
+		Max number of touches: 16
+
+EVENT type 17 (RawMotion)
+    device: 11 (11)
+    time:   219021075
+    detail: 0
+    flags:
+    valuators:
+          0: 0.00 (0.00)
+          1: 0.00 (0.00)
+          2: 0.00 (0.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+
+EVENT type 16 (RawButtonRelease)
+    device: 11 (11)
+    time:   219021367
+    detail: 1
+    flags:
+    valuators:
+
+EVENT type 15 (RawButtonPress)
+    device: 11 (11)
+    time:   219021377
+    detail: 5
+    flags:
+    valuators:
+
+EVENT type 16 (RawButtonRelease)
+    device: 11 (11)
+    time:   219021377
+    detail: 5
+    flags:
+    valuators:
+
+EVENT type 15 (RawButtonPress)
+    device: 11 (11)
+    time:   219021477
+    detail: 5
+    flags:
+    valuators:
+
+EVENT type 16 (RawButtonRelease)
+    device: 11 (11)
+    time:   219021477
+    detail: 5
+    flags:
+    valuators:
+
+^C
+
+
+[c] ploopy/$ systemctl --user start ploopy.service
+[i] ploopy/$ sudo evtest # ploopy accel
+No device specified, trying to scan all of /dev/input/event*
+Available devices:
+/dev/input/event0:	Power Button
+/dev/input/event1:	Power Button
+/dev/input/event10:	ydotoold virtual device
+/dev/input/event11:	Ploopy Corporation Ploopy Nano 2 Trackball
+/dev/input/event12:	Ploopy Corporation Ploopy Nano 2 Trackball Mouse
+/dev/input/event13:	Ploopy Corporation Ploopy Nano 2 Trackball System Control
+/dev/input/event14:	Ploopy Corporation Ploopy Nano 2 Trackball Consumer Control
+/dev/input/event15:	Ploopy Corporation Ploopy Nano 2 Trackball Keyboard
+/dev/input/event16:	PC Speaker
+/dev/input/event17:	Eee PC WMI hotkeys
+/dev/input/event18:	HDA Intel HDMI HDMI/DP,pcm=3
+/dev/input/event19:	HDA Intel HDMI HDMI/DP,pcm=7
+/dev/input/event2:	Video Bus
+/dev/input/event20:	HDA Intel HDMI HDMI/DP,pcm=8
+/dev/input/event21:	HDA Intel PCH Rear Mic
+/dev/input/event22:	HDA Intel PCH Front Mic
+/dev/input/event23:	HDA Intel PCH Line
+/dev/input/event24:	HDA Intel PCH Line Out Front
+/dev/input/event25:	HDA Intel PCH Line Out Surround
+/dev/input/event258:	Wacom Bamboo 16FG 4x5 Pen
+/dev/input/event259:	Wacom Bamboo 16FG 4x5 Finger
+/dev/input/event26:	HDA Intel PCH Line Out CLFE
+/dev/input/event260:	Wacom Bamboo 16FG 4x5 Pad
+/dev/input/event27:	HDA Intel PCH Front Headphone
+/dev/input/event3:	JosefAdamcik Sofle
+/dev/input/event4:	JosefAdamcik Sofle Mouse
+/dev/input/event5:	JosefAdamcik Sofle System Control
+/dev/input/event6:	JosefAdamcik Sofle Consumer Control
+/dev/input/event7:	JosefAdamcik Sofle Keyboard
+/dev/input/event8:	ploopy-accel
+/dev/input/event9:	Logitech M325
+Select the device event number [0-260]: 8
+Input driver version is 1.0.1
+Input device ID: bus 0x3 vendor 0x1 product 0x1 version 0x1
+Input device name: "ploopy-accel"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 272 (BTN_LEFT)
+    Event code 273 (BTN_RIGHT)
+    Event code 274 (BTN_MIDDLE)
+    Event code 275 (BTN_SIDE)
+    Event code 276 (BTN_EXTRA)
+    Event code 277 (BTN_FORWARD)
+    Event code 278 (BTN_BACK)
+    Event code 279 (BTN_TASK)
+  Event type 2 (EV_REL)
+    Event code 0 (REL_X)
+    Event code 1 (REL_Y)
+    Event code 6 (REL_HWHEEL)
+    Event code 8 (REL_WHEEL)
+    Event code 11 (REL_WHEEL_HI_RES)
+    Event code 12 (REL_HWHEEL_HI_RES)
+  Event type 4 (EV_MSC)
+    Event code 4 (MSC_SCAN)
+Properties:
+Testing ... (interrupt to exit)
+Event: time 1797864765.988839, type 2 (EV_REL), code 6 (REL_HWHEEL), value 1
+Event: time 1797864765.988839, type 2 (EV_REL), code 12 (REL_HWHEEL_HI_RES), value 120
+Event: time 1797864765.988839, -------------- SYN_REPORT ------------
+Event: time 1797864766.016981, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864766.016981, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -120
+Event: time 1797864766.016981, -------------- SYN_REPORT ------------
+Event: time 1797864766.054818, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864766.054818, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -120
+Event: time 1797864766.054818, -------------- SYN_REPORT ------------
+Event: time 1797864766.100021, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864766.100021, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -120
+Event: time 1797864766.100021, -------------- SYN_REPORT ------------
+Event: time 1797864766.153223, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864766.153223, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -120
+Event: time 1797864766.153223, -------------- SYN_REPORT ------------
+^C
+[c]SIGINT ploopy/$ systemctl --user stop ploopy.service
+[c] ploopy/$ sudo evtest # ploopy no accel
+No device specified, trying to scan all of /dev/input/event*
+Available devices:
+/dev/input/event0:	Power Button
+/dev/input/event1:	Power Button
+/dev/input/event10:	ydotoold virtual device
+/dev/input/event11:	Ploopy Corporation Ploopy Nano 2 Trackball
+/dev/input/event12:	Ploopy Corporation Ploopy Nano 2 Trackball Mouse
+/dev/input/event13:	Ploopy Corporation Ploopy Nano 2 Trackball System Control
+/dev/input/event14:	Ploopy Corporation Ploopy Nano 2 Trackball Consumer Control
+/dev/input/event15:	Ploopy Corporation Ploopy Nano 2 Trackball Keyboard
+/dev/input/event16:	PC Speaker
+/dev/input/event17:	Eee PC WMI hotkeys
+/dev/input/event18:	HDA Intel HDMI HDMI/DP,pcm=3
+/dev/input/event19:	HDA Intel HDMI HDMI/DP,pcm=7
+/dev/input/event2:	Video Bus
+/dev/input/event20:	HDA Intel HDMI HDMI/DP,pcm=8
+/dev/input/event21:	HDA Intel PCH Rear Mic
+/dev/input/event22:	HDA Intel PCH Front Mic
+/dev/input/event23:	HDA Intel PCH Line
+/dev/input/event24:	HDA Intel PCH Line Out Front
+/dev/input/event25:	HDA Intel PCH Line Out Surround
+/dev/input/event258:	Wacom Bamboo 16FG 4x5 Pen
+/dev/input/event259:	Wacom Bamboo 16FG 4x5 Finger
+/dev/input/event26:	HDA Intel PCH Line Out CLFE
+/dev/input/event260:	Wacom Bamboo 16FG 4x5 Pad
+/dev/input/event27:	HDA Intel PCH Front Headphone
+/dev/input/event3:	JosefAdamcik Sofle
+/dev/input/event4:	JosefAdamcik Sofle Mouse
+/dev/input/event5:	JosefAdamcik Sofle System Control
+/dev/input/event6:	JosefAdamcik Sofle Consumer Control
+/dev/input/event7:	JosefAdamcik Sofle Keyboard
+/dev/input/event9:	Logitech M325
+Select the device event number [0-260]: 12
+Input driver version is 1.0.1
+Input device ID: bus 0x3 vendor 0x5043 product 0x4ce5 version 0x111
+Input device name: "Ploopy Corporation Ploopy Nano 2 Trackball Mouse"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 272 (BTN_LEFT)
+    Event code 273 (BTN_RIGHT)
+    Event code 274 (BTN_MIDDLE)
+    Event code 275 (BTN_SIDE)
+    Event code 276 (BTN_EXTRA)
+    Event code 277 (BTN_FORWARD)
+    Event code 278 (BTN_BACK)
+    Event code 279 (BTN_TASK)
+  Event type 2 (EV_REL)
+    Event code 0 (REL_X)
+    Event code 1 (REL_Y)
+    Event code 6 (REL_HWHEEL)
+    Event code 8 (REL_WHEEL)
+    Event code 11 (REL_WHEEL_HI_RES)
+    Event code 12 (REL_HWHEEL_HI_RES)
+  Event type 4 (EV_MSC)
+    Event code 4 (MSC_SCAN)
+Properties:
+Testing ... (interrupt to exit)
+Event: time 1797864801.656452, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864801.656452, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -120
+Event: time 1797864801.656452, -------------- SYN_REPORT ------------
+Event: time 1797864801.692445, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864801.692445, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -120
+Event: time 1797864801.692445, -------------- SYN_REPORT ------------
+Event: time 1797864801.738455, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864801.738455, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -120
+Event: time 1797864801.738455, -------------- SYN_REPORT ------------
+Event: time 1797864801.786455, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864801.786455, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -120
+Event: time 1797864801.786455, -------------- SYN_REPORT ------------
+Event: time 1797864801.860475, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864801.860475, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -120
+Event: time 1797864801.860475, -------------- SYN_REPORT ------------
+^C
+[c]SIGINT ploopy/$ sudo evtest # logitech
+No device specified, trying to scan all of /dev/input/event*
+Available devices:
+/dev/input/event0:	Power Button
+/dev/input/event1:	Power Button
+/dev/input/event10:	ydotoold virtual device
+/dev/input/event11:	Ploopy Corporation Ploopy Nano 2 Trackball
+/dev/input/event12:	Ploopy Corporation Ploopy Nano 2 Trackball Mouse
+/dev/input/event13:	Ploopy Corporation Ploopy Nano 2 Trackball System Control
+/dev/input/event14:	Ploopy Corporation Ploopy Nano 2 Trackball Consumer Control
+/dev/input/event15:	Ploopy Corporation Ploopy Nano 2 Trackball Keyboard
+/dev/input/event16:	PC Speaker
+/dev/input/event17:	Eee PC WMI hotkeys
+/dev/input/event18:	HDA Intel HDMI HDMI/DP,pcm=3
+/dev/input/event19:	HDA Intel HDMI HDMI/DP,pcm=7
+/dev/input/event2:	Video Bus
+/dev/input/event20:	HDA Intel HDMI HDMI/DP,pcm=8
+/dev/input/event21:	HDA Intel PCH Rear Mic
+/dev/input/event22:	HDA Intel PCH Front Mic
+/dev/input/event23:	HDA Intel PCH Line
+/dev/input/event24:	HDA Intel PCH Line Out Front
+/dev/input/event25:	HDA Intel PCH Line Out Surround
+/dev/input/event258:	Wacom Bamboo 16FG 4x5 Pen
+/dev/input/event259:	Wacom Bamboo 16FG 4x5 Finger
+/dev/input/event26:	HDA Intel PCH Line Out CLFE
+/dev/input/event260:	Wacom Bamboo 16FG 4x5 Pad
+/dev/input/event27:	HDA Intel PCH Front Headphone
+/dev/input/event3:	JosefAdamcik Sofle
+/dev/input/event4:	JosefAdamcik Sofle Mouse
+/dev/input/event5:	JosefAdamcik Sofle System Control
+/dev/input/event6:	JosefAdamcik Sofle Consumer Control
+/dev/input/event7:	JosefAdamcik Sofle Keyboard
+/dev/input/event9:	Logitech M325
+Select the device event number [0-260]: 9
+Input driver version is 1.0.1
+Input device ID: bus 0x3 vendor 0x46d product 0x4094 version 0x111
+Input device name: "Logitech M325"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 1 (KEY_ESC)
+    Event code 28 (KEY_ENTER)
+    Event code 74 (KEY_KPMINUS)
+    Event code 78 (KEY_KPPLUS)
+    Event code 103 (KEY_UP)
+    Event code 105 (KEY_LEFT)
+    Event code 106 (KEY_RIGHT)
+    Event code 108 (KEY_DOWN)
+    Event code 110 (KEY_INSERT)
+    Event code 111 (KEY_DELETE)
+    Event code 113 (KEY_MUTE)
+    Event code 114 (KEY_VOLUMEDOWN)
+    Event code 115 (KEY_VOLUMEUP)
+    Event code 116 (KEY_POWER)
+    Event code 119 (KEY_PAUSE)
+    Event code 120 (KEY_SCALE)
+    Event code 128 (KEY_STOP)
+    Event code 130 (KEY_PROPS)
+    Event code 131 (KEY_UNDO)
+    Event code 133 (KEY_COPY)
+    Event code 134 (KEY_OPEN)
+    Event code 135 (KEY_PASTE)
+    Event code 136 (KEY_FIND)
+    Event code 137 (KEY_CUT)
+    Event code 138 (KEY_HELP)
+    Event code 139 (KEY_MENU)
+    Event code 140 (KEY_CALC)
+    Event code 142 (KEY_SLEEP)
+    Event code 144 (KEY_FILE)
+    Event code 150 (KEY_WWW)
+    Event code 152 (KEY_SCREENLOCK)
+    Event code 155 (KEY_MAIL)
+    Event code 156 (KEY_BOOKMARKS)
+    Event code 158 (KEY_BACK)
+    Event code 159 (KEY_FORWARD)
+    Event code 161 (KEY_EJECTCD)
+    Event code 163 (KEY_NEXTSONG)
+    Event code 164 (KEY_PLAYPAUSE)
+    Event code 165 (KEY_PREVIOUSSONG)
+    Event code 166 (KEY_STOPCD)
+    Event code 167 (KEY_RECORD)
+    Event code 168 (KEY_REWIND)
+    Event code 169 (KEY_PHONE)
+    Event code 171 (KEY_CONFIG)
+    Event code 172 (KEY_HOMEPAGE)
+    Event code 173 (KEY_REFRESH)
+    Event code 174 (KEY_EXIT)
+    Event code 176 (KEY_EDIT)
+    Event code 177 (KEY_SCROLLUP)
+    Event code 178 (KEY_SCROLLDOWN)
+    Event code 181 (KEY_NEW)
+    Event code 182 (KEY_REDO)
+    Event code 204 (KEY_DASHBOARD)
+    Event code 206 (KEY_CLOSE)
+    Event code 207 (KEY_PLAY)
+    Event code 208 (KEY_FASTFORWARD)
+    Event code 209 (KEY_BASSBOOST)
+    Event code 210 (KEY_PRINT)
+    Event code 212 (KEY_CAMERA)
+    Event code 216 (KEY_CHAT)
+    Event code 217 (KEY_SEARCH)
+    Event code 219 (KEY_FINANCE)
+    Event code 223 (KEY_CANCEL)
+    Event code 224 (KEY_BRIGHTNESSDOWN)
+    Event code 225 (KEY_BRIGHTNESSUP)
+    Event code 228 (KEY_KBDILLUMTOGGLE)
+    Event code 229 (KEY_KBDILLUMDOWN)
+    Event code 230 (KEY_KBDILLUMUP)
+    Event code 231 (KEY_SEND)
+    Event code 232 (KEY_REPLY)
+    Event code 233 (KEY_FORWARDMAIL)
+    Event code 234 (KEY_SAVE)
+    Event code 235 (KEY_DOCUMENTS)
+    Event code 240 (KEY_UNKNOWN)
+    Event code 241 (KEY_VIDEO_NEXT)
+    Event code 244 (KEY_BRIGHTNESS_ZERO)
+    Event code 256 (BTN_0)
+    Event code 272 (BTN_LEFT)
+    Event code 273 (BTN_RIGHT)
+    Event code 274 (BTN_MIDDLE)
+    Event code 275 (BTN_SIDE)
+    Event code 276 (BTN_EXTRA)
+    Event code 277 (BTN_FORWARD)
+    Event code 278 (BTN_BACK)
+    Event code 279 (BTN_TASK)
+    Event code 280 (?)
+    Event code 281 (?)
+    Event code 282 (?)
+    Event code 283 (?)
+    Event code 284 (?)
+    Event code 285 (?)
+    Event code 286 (?)
+    Event code 287 (?)
+    Event code 353 (KEY_SELECT)
+    Event code 354 (KEY_GOTO)
+    Event code 358 (KEY_INFO)
+    Event code 362 (KEY_PROGRAM)
+    Event code 366 (KEY_PVR)
+    Event code 370 (KEY_SUBTITLE)
+    Event code 372 (KEY_ZOOM)
+    Event code 374 (KEY_KEYBOARD)
+    Event code 375 (KEY_SCREEN)
+    Event code 376 (KEY_PC)
+    Event code 377 (KEY_TV)
+    Event code 378 (KEY_TV2)
+    Event code 379 (KEY_VCR)
+    Event code 380 (KEY_VCR2)
+    Event code 381 (KEY_SAT)
+    Event code 383 (KEY_CD)
+    Event code 384 (KEY_TAPE)
+    Event code 386 (KEY_TUNER)
+    Event code 387 (KEY_PLAYER)
+    Event code 389 (KEY_DVD)
+    Event code 392 (KEY_AUDIO)
+    Event code 393 (KEY_VIDEO)
+    Event code 396 (KEY_MEMO)
+    Event code 397 (KEY_CALENDAR)
+    Event code 398 (KEY_RED)
+    Event code 399 (KEY_GREEN)
+    Event code 400 (KEY_YELLOW)
+    Event code 401 (KEY_BLUE)
+    Event code 402 (KEY_CHANNELUP)
+    Event code 403 (KEY_CHANNELDOWN)
+    Event code 405 (KEY_LAST)
+    Event code 407 (KEY_NEXT)
+    Event code 408 (KEY_RESTART)
+    Event code 409 (KEY_SLOW)
+    Event code 410 (KEY_SHUFFLE)
+    Event code 412 (KEY_PREVIOUS)
+    Event code 416 (KEY_VIDEOPHONE)
+    Event code 417 (KEY_GAMES)
+    Event code 418 (KEY_ZOOMIN)
+    Event code 419 (KEY_ZOOMOUT)
+    Event code 420 (KEY_ZOOMRESET)
+    Event code 421 (KEY_WORDPROCESSOR)
+    Event code 422 (KEY_EDITOR)
+    Event code 423 (KEY_SPREADSHEET)
+    Event code 424 (KEY_GRAPHICSEDITOR)
+    Event code 425 (KEY_PRESENTATION)
+    Event code 426 (KEY_DATABASE)
+    Event code 427 (KEY_NEWS)
+    Event code 428 (KEY_VOICEMAIL)
+    Event code 429 (KEY_ADDRESSBOOK)
+    Event code 430 (KEY_MESSENGER)
+    Event code 431 (KEY_DISPLAYTOGGLE)
+    Event code 432 (KEY_SPELLCHECK)
+    Event code 433 (KEY_LOGOFF)
+    Event code 439 (KEY_MEDIA_REPEAT)
+    Event code 442 (KEY_IMAGES)
+    Event code 576 (KEY_BUTTONCONFIG)
+    Event code 577 (KEY_TASKMANAGER)
+    Event code 578 (KEY_JOURNAL)
+    Event code 579 (KEY_CONTROLPANEL)
+    Event code 580 (KEY_APPSELECT)
+    Event code 581 (KEY_SCREENSAVER)
+    Event code 582 (KEY_VOICECOMMAND)
+    Event code 583 (KEY_ASSISTANT)
+    Event code 584 (KEY_KBD_LAYOUT_NEXT)
+    Event code 585 (KEY_EMOJI_PICKER)
+    Event code 586 (KEY_DICTATE)
+    Event code 587 (KEY_CAMERA_ACCESS_ENABLE)
+    Event code 588 (KEY_CAMERA_ACCESS_DISABLE)
+    Event code 589 (KEY_CAMERA_ACCESS_TOGGLE)
+    Event code 592 (KEY_BRIGHTNESS_MIN)
+    Event code 593 (KEY_BRIGHTNESS_MAX)
+    Event code 596 (?)
+    Event code 597 (?)
+    Event code 598 (?)
+    Event code 608 (KEY_KBDINPUTASSIST_PREV)
+    Event code 609 (KEY_KBDINPUTASSIST_NEXT)
+    Event code 610 (KEY_KBDINPUTASSIST_PREVGROUP)
+    Event code 611 (KEY_KBDINPUTASSIST_NEXTGROUP)
+    Event code 612 (KEY_KBDINPUTASSIST_ACCEPT)
+    Event code 613 (KEY_KBDINPUTASSIST_CANCEL)
+  Event type 2 (EV_REL)
+    Event code 0 (REL_X)
+    Event code 1 (REL_Y)
+    Event code 6 (REL_HWHEEL)
+    Event code 8 (REL_WHEEL)
+    Event code 11 (REL_WHEEL_HI_RES)
+    Event code 12 (REL_HWHEEL_HI_RES)
+  Event type 3 (EV_ABS)
+    Event code 32 (ABS_VOLUME)
+      Value      0
+      Min        1
+      Max      767
+  Event type 4 (EV_MSC)
+    Event code 4 (MSC_SCAN)
+Properties:
+Testing ... (interrupt to exit)
+Event: time 1797864837.480255, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value 30
+Event: time 1797864837.480255, -------------- SYN_REPORT ------------
+Event: time 1797864837.552294, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -30
+Event: time 1797864837.552294, -------------- SYN_REPORT ------------
+Event: time 1797864837.560294, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -30
+Event: time 1797864837.560294, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864837.560294, -------------- SYN_REPORT ------------
+Event: time 1797864837.566258, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -30
+Event: time 1797864837.566258, -------------- SYN_REPORT ------------
+Event: time 1797864837.574277, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -60
+Event: time 1797864837.574277, -------------- SYN_REPORT ------------
+Event: time 1797864837.582277, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -30
+Event: time 1797864837.582277, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864837.582277, -------------- SYN_REPORT ------------
+Event: time 1797864837.590251, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -60
+Event: time 1797864837.590251, -------------- SYN_REPORT ------------
+Event: time 1797864837.598256, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -30
+Event: time 1797864837.598256, -------------- SYN_REPORT ------------
+Event: time 1797864837.606282, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -60
+Event: time 1797864837.606282, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864837.606282, -------------- SYN_REPORT ------------
+Event: time 1797864837.614267, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -60
+Event: time 1797864837.614267, -------------- SYN_REPORT ------------
+Event: time 1797864837.622252, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -60
+Event: time 1797864837.622252, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864837.622252, -------------- SYN_REPORT ------------
+Event: time 1797864837.630281, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -60
+Event: time 1797864837.630281, -------------- SYN_REPORT ------------
+Event: time 1797864837.636268, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -60
+Event: time 1797864837.636268, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864837.636268, -------------- SYN_REPORT ------------
+Event: time 1797864837.644262, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -60
+Event: time 1797864837.644262, -------------- SYN_REPORT ------------
+Event: time 1797864837.652246, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -60
+Event: time 1797864837.652246, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864837.652246, -------------- SYN_REPORT ------------
+Event: time 1797864837.660274, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -60
+Event: time 1797864837.660274, -------------- SYN_REPORT ------------
+Event: time 1797864837.668246, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -60
+Event: time 1797864837.668246, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864837.668246, -------------- SYN_REPORT ------------
+Event: time 1797864837.676280, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -30
+Event: time 1797864837.676280, -------------- SYN_REPORT ------------
+Event: time 1797864837.684267, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -30
+Event: time 1797864837.684267, -------------- SYN_REPORT ------------
+Event: time 1797864837.692280, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -30
+Event: time 1797864837.692280, type 2 (EV_REL), code 8 (REL_WHEEL), value -1
+Event: time 1797864837.692280, -------------- SYN_REPORT ------------
+Event: time 1797864837.700265, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -30
+Event: time 1797864837.700265, -------------- SYN_REPORT ------------
+Event: time 1797864837.708274, type 2 (EV_REL), code 11 (REL_WHEEL_HI_RES), value -30
+Event: time 1797864837.708274, -------------- SYN_REPORT ------------
+^C
+[c]SIGINT ploopy/$ sudo evtest # wacom
+No device specified, trying to scan all of /dev/input/event*
+Available devices:
+/dev/input/event0:	Power Button
+/dev/input/event1:	Power Button
+/dev/input/event10:	ydotoold virtual device
+/dev/input/event11:	Ploopy Corporation Ploopy Nano 2 Trackball
+/dev/input/event12:	Ploopy Corporation Ploopy Nano 2 Trackball Mouse
+/dev/input/event13:	Ploopy Corporation Ploopy Nano 2 Trackball System Control
+/dev/input/event14:	Ploopy Corporation Ploopy Nano 2 Trackball Consumer Control
+/dev/input/event15:	Ploopy Corporation Ploopy Nano 2 Trackball Keyboard
+/dev/input/event16:	PC Speaker
+/dev/input/event17:	Eee PC WMI hotkeys
+/dev/input/event18:	HDA Intel HDMI HDMI/DP,pcm=3
+/dev/input/event19:	HDA Intel HDMI HDMI/DP,pcm=7
+/dev/input/event2:	Video Bus
+/dev/input/event20:	HDA Intel HDMI HDMI/DP,pcm=8
+/dev/input/event21:	HDA Intel PCH Rear Mic
+/dev/input/event22:	HDA Intel PCH Front Mic
+/dev/input/event23:	HDA Intel PCH Line
+/dev/input/event24:	HDA Intel PCH Line Out Front
+/dev/input/event25:	HDA Intel PCH Line Out Surround
+/dev/input/event258:	Wacom Bamboo 16FG 4x5 Pen
+/dev/input/event259:	Wacom Bamboo 16FG 4x5 Finger
+/dev/input/event26:	HDA Intel PCH Line Out CLFE
+/dev/input/event260:	Wacom Bamboo 16FG 4x5 Pad
+/dev/input/event27:	HDA Intel PCH Front Headphone
+/dev/input/event3:	JosefAdamcik Sofle
+/dev/input/event4:	JosefAdamcik Sofle Mouse
+/dev/input/event5:	JosefAdamcik Sofle System Control
+/dev/input/event6:	JosefAdamcik Sofle Consumer Control
+/dev/input/event7:	JosefAdamcik Sofle Keyboard
+/dev/input/event9:	Logitech M325
+Select the device event number [0-260]: 259
+Input driver version is 1.0.1
+Input device ID: bus 0x3 vendor 0x56a product 0xde version 0x110
+Input device name: "Wacom Bamboo 16FG 4x5 Finger"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 325 (BTN_TOOL_FINGER)
+    Event code 328 (BTN_TOOL_QUINTTAP)
+    Event code 330 (BTN_TOUCH)
+    Event code 333 (BTN_TOOL_DOUBLETAP)
+    Event code 334 (BTN_TOOL_TRIPLETAP)
+    Event code 335 (BTN_TOOL_QUADTAP)
+  Event type 3 (EV_ABS)
+    Event code 0 (ABS_X)
+      Value   1939
+      Min        0
+      Max     4096
+      Resolution      28
+    Event code 1 (ABS_Y)
+      Value   1948
+      Min        0
+      Max     4096
+      Resolution      45
+    Event code 47 (ABS_MT_SLOT)
+      Value      1
+      Min        0
+      Max       15
+    Event code 48 (ABS_MT_TOUCH_MAJOR)
+      Value      0
+      Min        0
+      Max     4096
+    Event code 49 (ABS_MT_TOUCH_MINOR)
+      Value      0
+      Min        0
+      Max     4096
+    Event code 53 (ABS_MT_POSITION_X)
+      Value      0
+      Min        0
+      Max     4096
+      Resolution      28
+    Event code 54 (ABS_MT_POSITION_Y)
+      Value      0
+      Min        0
+      Max     4096
+      Resolution      45
+    Event code 57 (ABS_MT_TRACKING_ID)
+      Value      0
+      Min        0
+      Max    65535
+Properties:
+  Property type 0 (INPUT_PROP_POINTER)
+Testing ... (interrupt to exit)
+Event: time 1797864867.478154, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.478154, type 3 (EV_ABS), code 57 (ABS_MT_TRACKING_ID), value 419
+Event: time 1797864867.478154, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1870
+Event: time 1797864867.478154, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2168
+Event: time 1797864867.478154, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864867.478154, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864867.478154, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.478154, type 3 (EV_ABS), code 57 (ABS_MT_TRACKING_ID), value 420
+Event: time 1797864867.478154, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2599
+Event: time 1797864867.478154, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1973
+Event: time 1797864867.478154, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864867.478154, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864867.478154, type 1 (EV_KEY), code 330 (BTN_TOUCH), value 1
+Event: time 1797864867.478154, type 1 (EV_KEY), code 333 (BTN_TOOL_DOUBLETAP), value 1
+Event: time 1797864867.478154, type 3 (EV_ABS), code 0 (ABS_X), value 1870
+Event: time 1797864867.478154, type 3 (EV_ABS), code 1 (ABS_Y), value 2168
+Event: time 1797864867.478154, -------------- SYN_REPORT ------------
+Event: time 1797864867.488144, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.488144, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2169
+Event: time 1797864867.488144, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 228
+Event: time 1797864867.488144, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 366
+Event: time 1797864867.488144, type 3 (EV_ABS), code 1 (ABS_Y), value 2169
+Event: time 1797864867.488144, -------------- SYN_REPORT ------------
+Event: time 1797864867.510174, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2170
+Event: time 1797864867.510174, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864867.510174, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864867.510174, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.510174, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2600
+Event: time 1797864867.510174, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1972
+Event: time 1797864867.510174, type 3 (EV_ABS), code 1 (ABS_Y), value 2170
+Event: time 1797864867.510174, -------------- SYN_REPORT ------------
+Event: time 1797864867.528159, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.528159, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2171
+Event: time 1797864867.528159, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 228
+Event: time 1797864867.528159, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 366
+Event: time 1797864867.528159, type 3 (EV_ABS), code 1 (ABS_Y), value 2171
+Event: time 1797864867.528159, -------------- SYN_REPORT ------------
+Event: time 1797864867.538163, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1871
+Event: time 1797864867.538163, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2172
+Event: time 1797864867.538163, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864867.538163, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864867.538163, type 3 (EV_ABS), code 0 (ABS_X), value 1871
+Event: time 1797864867.538163, type 3 (EV_ABS), code 1 (ABS_Y), value 2172
+Event: time 1797864867.538163, -------------- SYN_REPORT ------------
+Event: time 1797864867.560142, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2173
+Event: time 1797864867.560142, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.560142, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2601
+Event: time 1797864867.560142, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 288
+Event: time 1797864867.560142, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 462
+Event: time 1797864867.560142, type 3 (EV_ABS), code 1 (ABS_Y), value 2173
+Event: time 1797864867.560142, -------------- SYN_REPORT ------------
+Event: time 1797864867.568136, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1973
+Event: time 1797864867.568136, -------------- SYN_REPORT ------------
+Event: time 1797864867.578156, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.578156, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1870
+Event: time 1797864867.578156, type 3 (EV_ABS), code 0 (ABS_X), value 1870
+Event: time 1797864867.578156, -------------- SYN_REPORT ------------
+Event: time 1797864867.588127, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1871
+Event: time 1797864867.588127, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2174
+Event: time 1797864867.588127, type 3 (EV_ABS), code 0 (ABS_X), value 1871
+Event: time 1797864867.588127, type 3 (EV_ABS), code 1 (ABS_Y), value 2174
+Event: time 1797864867.588127, -------------- SYN_REPORT ------------
+Event: time 1797864867.598184, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2175
+Event: time 1797864867.598184, type 3 (EV_ABS), code 1 (ABS_Y), value 2175
+Event: time 1797864867.598184, -------------- SYN_REPORT ------------
+Event: time 1797864867.610123, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1870
+Event: time 1797864867.610123, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.610123, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2602
+Event: time 1797864867.610123, type 3 (EV_ABS), code 0 (ABS_X), value 1870
+Event: time 1797864867.610123, -------------- SYN_REPORT ------------
+Event: time 1797864867.618148, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.618148, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2176
+Event: time 1797864867.618148, type 3 (EV_ABS), code 1 (ABS_Y), value 2176
+Event: time 1797864867.618148, -------------- SYN_REPORT ------------
+Event: time 1797864867.628144, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.628144, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864867.628144, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864867.628144, -------------- SYN_REPORT ------------
+Event: time 1797864867.640139, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.640139, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2177
+Event: time 1797864867.640139, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.640139, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 288
+Event: time 1797864867.640139, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 462
+Event: time 1797864867.640139, type 3 (EV_ABS), code 1 (ABS_Y), value 2177
+Event: time 1797864867.640139, -------------- SYN_REPORT ------------
+Event: time 1797864867.650143, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.650143, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2178
+Event: time 1797864867.650143, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 228
+Event: time 1797864867.650143, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 366
+Event: time 1797864867.650143, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.650143, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864867.650143, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864867.650143, type 3 (EV_ABS), code 1 (ABS_Y), value 2178
+Event: time 1797864867.650143, -------------- SYN_REPORT ------------
+Event: time 1797864867.660136, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.660136, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1871
+Event: time 1797864867.660136, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864867.660136, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864867.660136, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.660136, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2603
+Event: time 1797864867.660136, type 3 (EV_ABS), code 0 (ABS_X), value 1871
+Event: time 1797864867.660136, -------------- SYN_REPORT ------------
+Event: time 1797864867.670148, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.670148, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1870
+Event: time 1797864867.670148, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2179
+Event: time 1797864867.670148, type 3 (EV_ABS), code 0 (ABS_X), value 1870
+Event: time 1797864867.670148, type 3 (EV_ABS), code 1 (ABS_Y), value 2179
+Event: time 1797864867.670148, -------------- SYN_REPORT ------------
+Event: time 1797864867.680156, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2180
+Event: time 1797864867.680156, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.680156, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1972
+Event: time 1797864867.680156, type 3 (EV_ABS), code 1 (ABS_Y), value 2180
+Event: time 1797864867.680156, -------------- SYN_REPORT ------------
+Event: time 1797864867.700155, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1973
+Event: time 1797864867.700155, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 288
+Event: time 1797864867.700155, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 462
+Event: time 1797864867.700155, -------------- SYN_REPORT ------------
+Event: time 1797864867.708156, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1972
+Event: time 1797864867.708156, -------------- SYN_REPORT ------------
+Event: time 1797864867.720134, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1973
+Event: time 1797864867.720134, -------------- SYN_REPORT ------------
+Event: time 1797864867.730124, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1972
+Event: time 1797864867.730124, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864867.730124, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864867.730124, -------------- SYN_REPORT ------------
+Event: time 1797864867.740153, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.740153, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2179
+Event: time 1797864867.740153, type 3 (EV_ABS), code 1 (ABS_Y), value 2179
+Event: time 1797864867.740153, -------------- SYN_REPORT ------------
+Event: time 1797864867.750153, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1869
+Event: time 1797864867.750153, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.750153, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1971
+Event: time 1797864867.750153, type 3 (EV_ABS), code 0 (ABS_X), value 1869
+Event: time 1797864867.750153, -------------- SYN_REPORT ------------
+Event: time 1797864867.760165, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.760165, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2178
+Event: time 1797864867.760165, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.760165, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2602
+Event: time 1797864867.760165, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1970
+Event: time 1797864867.760165, type 3 (EV_ABS), code 1 (ABS_Y), value 2178
+Event: time 1797864867.760165, -------------- SYN_REPORT ------------
+Event: time 1797864867.770155, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1969
+Event: time 1797864867.770155, -------------- SYN_REPORT ------------
+Event: time 1797864867.780154, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.780154, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1868
+Event: time 1797864867.780154, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2177
+Event: time 1797864867.780154, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.780154, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1968
+Event: time 1797864867.780154, type 3 (EV_ABS), code 0 (ABS_X), value 1868
+Event: time 1797864867.780154, type 3 (EV_ABS), code 1 (ABS_Y), value 2177
+Event: time 1797864867.780154, -------------- SYN_REPORT ------------
+Event: time 1797864867.790137, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1967
+Event: time 1797864867.790137, -------------- SYN_REPORT ------------
+Event: time 1797864867.800152, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.800152, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2176
+Event: time 1797864867.800152, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.800152, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1965
+Event: time 1797864867.800152, type 3 (EV_ABS), code 1 (ABS_Y), value 2176
+Event: time 1797864867.800152, -------------- SYN_REPORT ------------
+Event: time 1797864867.810160, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.810160, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2175
+Event: time 1797864867.810160, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.810160, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1964
+Event: time 1797864867.810160, type 3 (EV_ABS), code 1 (ABS_Y), value 2175
+Event: time 1797864867.810160, -------------- SYN_REPORT ------------
+Event: time 1797864867.820155, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2601
+Event: time 1797864867.820155, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1962
+Event: time 1797864867.820155, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864867.820155, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864867.820155, -------------- SYN_REPORT ------------
+Event: time 1797864867.830154, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.830154, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1867
+Event: time 1797864867.830154, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2174
+Event: time 1797864867.830154, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864867.830154, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864867.830154, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.830154, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1961
+Event: time 1797864867.830154, type 3 (EV_ABS), code 0 (ABS_X), value 1867
+Event: time 1797864867.830154, type 3 (EV_ABS), code 1 (ABS_Y), value 2174
+Event: time 1797864867.830154, -------------- SYN_REPORT ------------
+Event: time 1797864867.840140, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.840140, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2172
+Event: time 1797864867.840140, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864867.840140, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864867.840140, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.840140, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1959
+Event: time 1797864867.840140, type 3 (EV_ABS), code 1 (ABS_Y), value 2172
+Event: time 1797864867.840140, -------------- SYN_REPORT ------------
+Event: time 1797864867.850117, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.850117, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2171
+Event: time 1797864867.850117, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864867.850117, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864867.850117, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.850117, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1957
+Event: time 1797864867.850117, type 3 (EV_ABS), code 1 (ABS_Y), value 2171
+Event: time 1797864867.850117, -------------- SYN_REPORT ------------
+Event: time 1797864867.860138, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.860138, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2168
+Event: time 1797864867.860138, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864867.860138, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864867.860138, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.860138, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1954
+Event: time 1797864867.860138, type 3 (EV_ABS), code 1 (ABS_Y), value 2168
+Event: time 1797864867.860138, -------------- SYN_REPORT ------------
+Event: time 1797864867.870138, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.870138, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2164
+Event: time 1797864867.870138, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.870138, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1951
+Event: time 1797864867.870138, type 3 (EV_ABS), code 1 (ABS_Y), value 2164
+Event: time 1797864867.870138, -------------- SYN_REPORT ------------
+Event: time 1797864867.880152, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.880152, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2159
+Event: time 1797864867.880152, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.880152, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2602
+Event: time 1797864867.880152, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1946
+Event: time 1797864867.880152, type 3 (EV_ABS), code 1 (ABS_Y), value 2159
+Event: time 1797864867.880152, -------------- SYN_REPORT ------------
+Event: time 1797864867.890136, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.890136, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2154
+Event: time 1797864867.890136, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 228
+Event: time 1797864867.890136, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 366
+Event: time 1797864867.890136, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.890136, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1941
+Event: time 1797864867.890136, type 3 (EV_ABS), code 1 (ABS_Y), value 2154
+Event: time 1797864867.890136, -------------- SYN_REPORT ------------
+Event: time 1797864867.900129, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.900129, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1868
+Event: time 1797864867.900129, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2146
+Event: time 1797864867.900129, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 204
+Event: time 1797864867.900129, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 327
+Event: time 1797864867.900129, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.900129, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2603
+Event: time 1797864867.900129, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1933
+Event: time 1797864867.900129, type 3 (EV_ABS), code 0 (ABS_X), value 1868
+Event: time 1797864867.900129, type 3 (EV_ABS), code 1 (ABS_Y), value 2146
+Event: time 1797864867.900129, -------------- SYN_REPORT ------------
+Event: time 1797864867.910159, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.910159, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2136
+Event: time 1797864867.910159, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.910159, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2604
+Event: time 1797864867.910159, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1923
+Event: time 1797864867.910159, type 3 (EV_ABS), code 1 (ABS_Y), value 2136
+Event: time 1797864867.910159, -------------- SYN_REPORT ------------
+Event: time 1797864867.922137, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.922137, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1869
+Event: time 1797864867.922137, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2123
+Event: time 1797864867.922137, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 228
+Event: time 1797864867.922137, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 366
+Event: time 1797864867.922137, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.922137, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2605
+Event: time 1797864867.922137, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1912
+Event: time 1797864867.922137, type 3 (EV_ABS), code 0 (ABS_X), value 1869
+Event: time 1797864867.922137, type 3 (EV_ABS), code 1 (ABS_Y), value 2123
+Event: time 1797864867.922137, -------------- SYN_REPORT ------------
+Event: time 1797864867.932128, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.932128, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1870
+Event: time 1797864867.932128, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2108
+Event: time 1797864867.932128, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864867.932128, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864867.932128, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.932128, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1897
+Event: time 1797864867.932128, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864867.932128, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864867.932128, type 3 (EV_ABS), code 0 (ABS_X), value 1870
+Event: time 1797864867.932128, type 3 (EV_ABS), code 1 (ABS_Y), value 2108
+Event: time 1797864867.932128, -------------- SYN_REPORT ------------
+Event: time 1797864867.942159, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.942159, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1869
+Event: time 1797864867.942159, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2088
+Event: time 1797864867.942159, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.942159, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2606
+Event: time 1797864867.942159, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1878
+Event: time 1797864867.942159, type 3 (EV_ABS), code 0 (ABS_X), value 1869
+Event: time 1797864867.942159, type 3 (EV_ABS), code 1 (ABS_Y), value 2088
+Event: time 1797864867.942159, -------------- SYN_REPORT ------------
+Event: time 1797864867.950158, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.950158, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1868
+Event: time 1797864867.950158, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2065
+Event: time 1797864867.950158, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864867.950158, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864867.950158, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.950158, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2607
+Event: time 1797864867.950158, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1861
+Event: time 1797864867.950158, type 3 (EV_ABS), code 0 (ABS_X), value 1868
+Event: time 1797864867.950158, type 3 (EV_ABS), code 1 (ABS_Y), value 2065
+Event: time 1797864867.950158, -------------- SYN_REPORT ------------
+Event: time 1797864867.962146, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.962146, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1867
+Event: time 1797864867.962146, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2042
+Event: time 1797864867.962146, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.962146, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1843
+Event: time 1797864867.962146, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864867.962146, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864867.962146, type 3 (EV_ABS), code 0 (ABS_X), value 1867
+Event: time 1797864867.962146, type 3 (EV_ABS), code 1 (ABS_Y), value 2042
+Event: time 1797864867.962146, -------------- SYN_REPORT ------------
+Event: time 1797864867.972178, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.972178, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1866
+Event: time 1797864867.972178, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 2014
+Event: time 1797864867.972178, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864867.972178, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864867.972178, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.972178, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2608
+Event: time 1797864867.972178, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1822
+Event: time 1797864867.972178, type 3 (EV_ABS), code 0 (ABS_X), value 1866
+Event: time 1797864867.972178, type 3 (EV_ABS), code 1 (ABS_Y), value 2014
+Event: time 1797864867.972178, -------------- SYN_REPORT ------------
+Event: time 1797864867.982145, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.982145, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1993
+Event: time 1797864867.982145, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.982145, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2610
+Event: time 1797864867.982145, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1800
+Event: time 1797864867.982145, type 3 (EV_ABS), code 1 (ABS_Y), value 1993
+Event: time 1797864867.982145, -------------- SYN_REPORT ------------
+Event: time 1797864867.992153, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864867.992153, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1970
+Event: time 1797864867.992153, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 228
+Event: time 1797864867.992153, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 366
+Event: time 1797864867.992153, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864867.992153, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2612
+Event: time 1797864867.992153, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1779
+Event: time 1797864867.992153, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 228
+Event: time 1797864867.992153, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 366
+Event: time 1797864867.992153, type 3 (EV_ABS), code 1 (ABS_Y), value 1970
+Event: time 1797864867.992153, -------------- SYN_REPORT ------------
+Event: time 1797864868.002142, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.002142, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1950
+Event: time 1797864868.002142, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864868.002142, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864868.002142, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.002142, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1757
+Event: time 1797864868.002142, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864868.002142, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864868.002142, type 3 (EV_ABS), code 1 (ABS_Y), value 1950
+Event: time 1797864868.002142, -------------- SYN_REPORT ------------
+Event: time 1797864868.012147, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.012147, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1928
+Event: time 1797864868.012147, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.012147, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1736
+Event: time 1797864868.012147, type 3 (EV_ABS), code 1 (ABS_Y), value 1928
+Event: time 1797864868.012147, -------------- SYN_REPORT ------------
+Event: time 1797864868.022138, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.022138, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1864
+Event: time 1797864868.022138, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1899
+Event: time 1797864868.022138, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.022138, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2611
+Event: time 1797864868.022138, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1708
+Event: time 1797864868.022138, type 3 (EV_ABS), code 0 (ABS_X), value 1864
+Event: time 1797864868.022138, type 3 (EV_ABS), code 1 (ABS_Y), value 1899
+Event: time 1797864868.022138, -------------- SYN_REPORT ------------
+Event: time 1797864868.032142, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.032142, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1861
+Event: time 1797864868.032142, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1872
+Event: time 1797864868.032142, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864868.032142, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864868.032142, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.032142, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2609
+Event: time 1797864868.032142, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1680
+Event: time 1797864868.032142, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864868.032142, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864868.032142, type 3 (EV_ABS), code 0 (ABS_X), value 1861
+Event: time 1797864868.032142, type 3 (EV_ABS), code 1 (ABS_Y), value 1872
+Event: time 1797864868.032142, -------------- SYN_REPORT ------------
+Event: time 1797864868.042175, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.042175, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1859
+Event: time 1797864868.042175, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1837
+Event: time 1797864868.042175, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864868.042175, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864868.042175, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.042175, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1651
+Event: time 1797864868.042175, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864868.042175, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864868.042175, type 3 (EV_ABS), code 0 (ABS_X), value 1859
+Event: time 1797864868.042175, type 3 (EV_ABS), code 1 (ABS_Y), value 1837
+Event: time 1797864868.042175, -------------- SYN_REPORT ------------
+Event: time 1797864868.052140, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.052140, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1858
+Event: time 1797864868.052140, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1805
+Event: time 1797864868.052140, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.052140, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1617
+Event: time 1797864868.052140, type 3 (EV_ABS), code 0 (ABS_X), value 1858
+Event: time 1797864868.052140, type 3 (EV_ABS), code 1 (ABS_Y), value 1805
+Event: time 1797864868.052140, -------------- SYN_REPORT ------------
+Event: time 1797864868.062124, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.062124, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1857
+Event: time 1797864868.062124, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1772
+Event: time 1797864868.062124, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.062124, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1584
+Event: time 1797864868.062124, type 3 (EV_ABS), code 0 (ABS_X), value 1857
+Event: time 1797864868.062124, type 3 (EV_ABS), code 1 (ABS_Y), value 1772
+Event: time 1797864868.062124, -------------- SYN_REPORT ------------
+Event: time 1797864868.072143, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.072143, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1856
+Event: time 1797864868.072143, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1742
+Event: time 1797864868.072143, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.072143, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2610
+Event: time 1797864868.072143, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1553
+Event: time 1797864868.072143, type 3 (EV_ABS), code 0 (ABS_X), value 1856
+Event: time 1797864868.072143, type 3 (EV_ABS), code 1 (ABS_Y), value 1742
+Event: time 1797864868.072143, -------------- SYN_REPORT ------------
+Event: time 1797864868.082124, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.082124, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1854
+Event: time 1797864868.082124, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1712
+Event: time 1797864868.082124, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864868.082124, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864868.082124, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.082124, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2609
+Event: time 1797864868.082124, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1522
+Event: time 1797864868.082124, type 3 (EV_ABS), code 0 (ABS_X), value 1854
+Event: time 1797864868.082124, type 3 (EV_ABS), code 1 (ABS_Y), value 1712
+Event: time 1797864868.082124, -------------- SYN_REPORT ------------
+Event: time 1797864868.092130, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.092130, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1852
+Event: time 1797864868.092130, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1680
+Event: time 1797864868.092130, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864868.092130, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864868.092130, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.092130, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2607
+Event: time 1797864868.092130, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1497
+Event: time 1797864868.092130, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864868.092130, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864868.092130, type 3 (EV_ABS), code 0 (ABS_X), value 1852
+Event: time 1797864868.092130, type 3 (EV_ABS), code 1 (ABS_Y), value 1680
+Event: time 1797864868.092130, -------------- SYN_REPORT ------------
+Event: time 1797864868.102156, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.102156, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1850
+Event: time 1797864868.102156, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1647
+Event: time 1797864868.102156, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.102156, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2605
+Event: time 1797864868.102156, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1464
+Event: time 1797864868.102156, type 3 (EV_ABS), code 0 (ABS_X), value 1850
+Event: time 1797864868.102156, type 3 (EV_ABS), code 1 (ABS_Y), value 1647
+Event: time 1797864868.102156, -------------- SYN_REPORT ------------
+Event: time 1797864868.112124, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.112124, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1848
+Event: time 1797864868.112124, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1615
+Event: time 1797864868.112124, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.112124, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2604
+Event: time 1797864868.112124, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1432
+Event: time 1797864868.112124, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864868.112124, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864868.112124, type 3 (EV_ABS), code 0 (ABS_X), value 1848
+Event: time 1797864868.112124, type 3 (EV_ABS), code 1 (ABS_Y), value 1615
+Event: time 1797864868.112124, -------------- SYN_REPORT ------------
+Event: time 1797864868.122135, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.122135, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1581
+Event: time 1797864868.122135, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.122135, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1401
+Event: time 1797864868.122135, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864868.122135, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864868.122135, type 3 (EV_ABS), code 1 (ABS_Y), value 1581
+Event: time 1797864868.122135, -------------- SYN_REPORT ------------
+Event: time 1797864868.132148, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.132148, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1552
+Event: time 1797864868.132148, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.132148, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1374
+Event: time 1797864868.132148, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864868.132148, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864868.132148, type 3 (EV_ABS), code 1 (ABS_Y), value 1552
+Event: time 1797864868.132148, -------------- SYN_REPORT ------------
+Event: time 1797864868.142149, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.142149, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1847
+Event: time 1797864868.142149, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1522
+Event: time 1797864868.142149, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864868.142149, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864868.142149, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.142149, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1346
+Event: time 1797864868.142149, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864868.142149, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864868.142149, type 3 (EV_ABS), code 0 (ABS_X), value 1847
+Event: time 1797864868.142149, type 3 (EV_ABS), code 1 (ABS_Y), value 1522
+Event: time 1797864868.142149, -------------- SYN_REPORT ------------
+Event: time 1797864868.152141, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.152141, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1845
+Event: time 1797864868.152141, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1489
+Event: time 1797864868.152141, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.152141, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2603
+Event: time 1797864868.152141, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1313
+Event: time 1797864868.152141, type 3 (EV_ABS), code 0 (ABS_X), value 1845
+Event: time 1797864868.152141, type 3 (EV_ABS), code 1 (ABS_Y), value 1489
+Event: time 1797864868.152141, -------------- SYN_REPORT ------------
+Event: time 1797864868.162147, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.162147, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1843
+Event: time 1797864868.162147, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1459
+Event: time 1797864868.162147, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864868.162147, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864868.162147, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.162147, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2601
+Event: time 1797864868.162147, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1281
+Event: time 1797864868.162147, type 3 (EV_ABS), code 0 (ABS_X), value 1843
+Event: time 1797864868.162147, type 3 (EV_ABS), code 1 (ABS_Y), value 1459
+Event: time 1797864868.162147, -------------- SYN_REPORT ------------
+Event: time 1797864868.172136, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.172136, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1842
+Event: time 1797864868.172136, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1430
+Event: time 1797864868.172136, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.172136, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1249
+Event: time 1797864868.172136, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864868.172136, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864868.172136, type 3 (EV_ABS), code 0 (ABS_X), value 1842
+Event: time 1797864868.172136, type 3 (EV_ABS), code 1 (ABS_Y), value 1430
+Event: time 1797864868.172136, -------------- SYN_REPORT ------------
+Event: time 1797864868.182150, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.182150, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1405
+Event: time 1797864868.182150, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864868.182150, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864868.182150, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.182150, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2600
+Event: time 1797864868.182150, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1220
+Event: time 1797864868.182150, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864868.182150, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864868.182150, type 3 (EV_ABS), code 1 (ABS_Y), value 1405
+Event: time 1797864868.182150, -------------- SYN_REPORT ------------
+Event: time 1797864868.192132, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.192132, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1841
+Event: time 1797864868.192132, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1380
+Event: time 1797864868.192132, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864868.192132, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864868.192132, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.192132, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1194
+Event: time 1797864868.192132, type 3 (EV_ABS), code 0 (ABS_X), value 1841
+Event: time 1797864868.192132, type 3 (EV_ABS), code 1 (ABS_Y), value 1380
+Event: time 1797864868.192132, -------------- SYN_REPORT ------------
+Event: time 1797864868.202136, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.202136, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1840
+Event: time 1797864868.202136, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1357
+Event: time 1797864868.202136, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.202136, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2599
+Event: time 1797864868.202136, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1169
+Event: time 1797864868.202136, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864868.202136, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864868.202136, type 3 (EV_ABS), code 0 (ABS_X), value 1840
+Event: time 1797864868.202136, type 3 (EV_ABS), code 1 (ABS_Y), value 1357
+Event: time 1797864868.202136, -------------- SYN_REPORT ------------
+Event: time 1797864868.212166, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.212166, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1839
+Event: time 1797864868.212166, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1332
+Event: time 1797864868.212166, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864868.212166, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864868.212166, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.212166, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1145
+Event: time 1797864868.212166, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864868.212166, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864868.212166, type 3 (EV_ABS), code 0 (ABS_X), value 1839
+Event: time 1797864868.212166, type 3 (EV_ABS), code 1 (ABS_Y), value 1332
+Event: time 1797864868.212166, -------------- SYN_REPORT ------------
+Event: time 1797864868.222119, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.222119, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1837
+Event: time 1797864868.222119, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1303
+Event: time 1797864868.222119, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.222119, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2596
+Event: time 1797864868.222119, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1119
+Event: time 1797864868.222119, type 3 (EV_ABS), code 0 (ABS_X), value 1837
+Event: time 1797864868.222119, type 3 (EV_ABS), code 1 (ABS_Y), value 1303
+Event: time 1797864868.222119, -------------- SYN_REPORT ------------
+Event: time 1797864868.232134, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.232134, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1836
+Event: time 1797864868.232134, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1277
+Event: time 1797864868.232134, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 228
+Event: time 1797864868.232134, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 366
+Event: time 1797864868.232134, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.232134, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2595
+Event: time 1797864868.232134, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1093
+Event: time 1797864868.232134, type 3 (EV_ABS), code 0 (ABS_X), value 1836
+Event: time 1797864868.232134, type 3 (EV_ABS), code 1 (ABS_Y), value 1277
+Event: time 1797864868.232134, -------------- SYN_REPORT ------------
+Event: time 1797864868.242164, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.242164, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1251
+Event: time 1797864868.242164, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864868.242164, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864868.242164, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.242164, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2593
+Event: time 1797864868.242164, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1070
+Event: time 1797864868.242164, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864868.242164, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864868.242164, type 3 (EV_ABS), code 1 (ABS_Y), value 1251
+Event: time 1797864868.242164, -------------- SYN_REPORT ------------
+Event: time 1797864868.252152, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.252152, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1835
+Event: time 1797864868.252152, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1226
+Event: time 1797864868.252152, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864868.252152, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864868.252152, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.252152, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2594
+Event: time 1797864868.252152, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1050
+Event: time 1797864868.252152, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864868.252152, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864868.252152, type 3 (EV_ABS), code 0 (ABS_X), value 1835
+Event: time 1797864868.252152, type 3 (EV_ABS), code 1 (ABS_Y), value 1226
+Event: time 1797864868.252152, -------------- SYN_REPORT ------------
+Event: time 1797864868.262139, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.262139, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1834
+Event: time 1797864868.262139, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1205
+Event: time 1797864868.262139, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.262139, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2593
+Event: time 1797864868.262139, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1029
+Event: time 1797864868.262139, type 3 (EV_ABS), code 0 (ABS_X), value 1834
+Event: time 1797864868.262139, type 3 (EV_ABS), code 1 (ABS_Y), value 1205
+Event: time 1797864868.262139, -------------- SYN_REPORT ------------
+Event: time 1797864868.272140, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.272140, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1186
+Event: time 1797864868.272140, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864868.272140, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864868.272140, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.272140, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1010
+Event: time 1797864868.272140, type 3 (EV_ABS), code 1 (ABS_Y), value 1186
+Event: time 1797864868.272140, -------------- SYN_REPORT ------------
+Event: time 1797864868.282126, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.282126, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1833
+Event: time 1797864868.282126, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1166
+Event: time 1797864868.282126, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.282126, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 993
+Event: time 1797864868.282126, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864868.282126, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864868.282126, type 3 (EV_ABS), code 0 (ABS_X), value 1833
+Event: time 1797864868.282126, type 3 (EV_ABS), code 1 (ABS_Y), value 1166
+Event: time 1797864868.282126, -------------- SYN_REPORT ------------
+Event: time 1797864868.292129, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.292129, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1832
+Event: time 1797864868.292129, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1154
+Event: time 1797864868.292129, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.292129, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 979
+Event: time 1797864868.292129, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864868.292129, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864868.292129, type 3 (EV_ABS), code 0 (ABS_X), value 1832
+Event: time 1797864868.292129, type 3 (EV_ABS), code 1 (ABS_Y), value 1154
+Event: time 1797864868.292129, -------------- SYN_REPORT ------------
+Event: time 1797864868.302137, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.302137, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1145
+Event: time 1797864868.302137, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.302137, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 969
+Event: time 1797864868.302137, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 250
+Event: time 1797864868.302137, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 401
+Event: time 1797864868.302137, type 3 (EV_ABS), code 1 (ABS_Y), value 1145
+Event: time 1797864868.302137, -------------- SYN_REPORT ------------
+Event: time 1797864868.312119, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.312119, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1140
+Event: time 1797864868.312119, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.312119, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 962
+Event: time 1797864868.312119, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864868.312119, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864868.312119, type 3 (EV_ABS), code 1 (ABS_Y), value 1140
+Event: time 1797864868.312119, -------------- SYN_REPORT ------------
+Event: time 1797864868.322143, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.322143, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1136
+Event: time 1797864868.322143, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.322143, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2592
+Event: time 1797864868.322143, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 958
+Event: time 1797864868.322143, type 3 (EV_ABS), code 1 (ABS_Y), value 1136
+Event: time 1797864868.322143, -------------- SYN_REPORT ------------
+Event: time 1797864868.332145, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.332145, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1133
+Event: time 1797864868.332145, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.332145, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 955
+Event: time 1797864868.332145, type 3 (EV_ABS), code 1 (ABS_Y), value 1133
+Event: time 1797864868.332145, -------------- SYN_REPORT ------------
+Event: time 1797864868.342125, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.342125, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1130
+Event: time 1797864868.342125, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.342125, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2591
+Event: time 1797864868.342125, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 953
+Event: time 1797864868.342125, type 3 (EV_ABS), code 1 (ABS_Y), value 1130
+Event: time 1797864868.342125, -------------- SYN_REPORT ------------
+Event: time 1797864868.352133, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.352133, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1128
+Event: time 1797864868.352133, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.352133, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 952
+Event: time 1797864868.352133, type 3 (EV_ABS), code 1 (ABS_Y), value 1128
+Event: time 1797864868.352133, -------------- SYN_REPORT ------------
+Event: time 1797864868.364141, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.364141, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1126
+Event: time 1797864868.364141, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.364141, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 953
+Event: time 1797864868.364141, type 3 (EV_ABS), code 1 (ABS_Y), value 1126
+Event: time 1797864868.364141, -------------- SYN_REPORT ------------
+Event: time 1797864868.374134, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.374134, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1831
+Event: time 1797864868.374134, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1125
+Event: time 1797864868.374134, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 270
+Event: time 1797864868.374134, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 433
+Event: time 1797864868.374134, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.374134, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2590
+Event: time 1797864868.374134, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 956
+Event: time 1797864868.374134, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 228
+Event: time 1797864868.374134, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 366
+Event: time 1797864868.374134, type 3 (EV_ABS), code 0 (ABS_X), value 1831
+Event: time 1797864868.374134, type 3 (EV_ABS), code 1 (ABS_Y), value 1125
+Event: time 1797864868.374134, -------------- SYN_REPORT ------------
+Event: time 1797864868.384136, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.384136, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1126
+Event: time 1797864868.384136, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.384136, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 2589
+Event: time 1797864868.384136, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 957
+Event: time 1797864868.384136, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 102
+Event: time 1797864868.384136, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 163
+Event: time 1797864868.384136, type 3 (EV_ABS), code 1 (ABS_Y), value 1126
+Event: time 1797864868.384136, -------------- SYN_REPORT ------------
+Event: time 1797864868.392144, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.392144, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1830
+Event: time 1797864868.392144, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1127
+Event: time 1797864868.392144, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 228
+Event: time 1797864868.392144, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 366
+Event: time 1797864868.392144, type 3 (EV_ABS), code 0 (ABS_X), value 1830
+Event: time 1797864868.392144, type 3 (EV_ABS), code 1 (ABS_Y), value 1127
+Event: time 1797864868.392144, -------------- SYN_REPORT ------------
+Event: time 1797864868.396122, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1831
+Event: time 1797864868.396122, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1128
+Event: time 1797864868.396122, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 144
+Event: time 1797864868.396122, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 231
+Event: time 1797864868.396122, type 3 (EV_ABS), code 0 (ABS_X), value 1831
+Event: time 1797864868.396122, type 3 (EV_ABS), code 1 (ABS_Y), value 1128
+Event: time 1797864868.396122, -------------- SYN_REPORT ------------
+Event: time 1797864868.402138, type 3 (EV_ABS), code 53 (ABS_MT_POSITION_X), value 1832
+Event: time 1797864868.402138, type 3 (EV_ABS), code 54 (ABS_MT_POSITION_Y), value 1130
+Event: time 1797864868.402138, type 3 (EV_ABS), code 48 (ABS_MT_TOUCH_MAJOR), value 102
+Event: time 1797864868.402138, type 3 (EV_ABS), code 49 (ABS_MT_TOUCH_MINOR), value 163
+Event: time 1797864868.402138, type 3 (EV_ABS), code 0 (ABS_X), value 1832
+Event: time 1797864868.402138, type 3 (EV_ABS), code 1 (ABS_Y), value 1130
+Event: time 1797864868.402138, -------------- SYN_REPORT ------------
+Event: time 1797864868.406119, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 1
+Event: time 1797864868.406119, type 3 (EV_ABS), code 57 (ABS_MT_TRACKING_ID), value -1
+Event: time 1797864868.406119, type 1 (EV_KEY), code 325 (BTN_TOOL_FINGER), value 1
+Event: time 1797864868.406119, type 1 (EV_KEY), code 333 (BTN_TOOL_DOUBLETAP), value 0
+Event: time 1797864868.406119, -------------- SYN_REPORT ------------
+Event: time 1797864868.418120, type 3 (EV_ABS), code 47 (ABS_MT_SLOT), value 0
+Event: time 1797864868.418120, type 3 (EV_ABS), code 57 (ABS_MT_TRACKING_ID), value -1
+Event: time 1797864868.418120, type 1 (EV_KEY), code 330 (BTN_TOUCH), value 0
+Event: time 1797864868.418120, type 1 (EV_KEY), code 325 (BTN_TOOL_FINGER), value 0
+Event: time 1797864868.418120, -------------- SYN_REPORT ------------
+^C
