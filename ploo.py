@@ -131,7 +131,9 @@ async def handle_mouse_events(
 
         async for ev in mouse.async_read_loop():
             now = time.time()
-            now_str = datetime.fromtimestamp(now).strftime("%H:%M:%S.%f")
+            now_str = datetime.fromtimestamp(now).strftime(
+                "%Y%m%d %H:%M:%S.%f:"
+            )
             tmono = time.monotonic_ns()
             t = ev.timestamp()
             age_ms = (now - t) * 1000
