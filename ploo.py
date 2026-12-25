@@ -172,13 +172,13 @@ async def handle_mouse_events(
                         dx = dy = 0
                         rx = ry = 0.0
                         last_t = t
-                        continue
-
-                    f = factor(
-                        move_points if move_pointer else scrl_points,
-                        step,
-                        math.hypot(dx, dy) / dt,
-                    )
+                        f = 1
+                    else:
+                        f = factor(
+                            move_points if move_pointer else scrl_points,
+                            step,
+                            math.hypot(dx, dy) / dt,
+                        )
 
                     rx += dx * f
                     ry += dy * f
